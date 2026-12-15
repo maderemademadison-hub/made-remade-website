@@ -1,0 +1,292 @@
+/* Made + Remade — cart, checkout and forms. No libraries, no build step. */
+(function () {
+  'use strict';
+  var C = window.MR_CONFIG || {};
+  var KEY = 'mr_cart_v1';
+
+  /* ---------- helpers ---------- */
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(items) { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} updateCount(); }
+  function count() { return load().reduce(function (n, i) { return n + i.qty; }, 0); }
+
+  function updateCount() {
+    var n = count();
+    $$('.cart-count').forEach(function (el) { el.textContent = n; el.hidden = n === 0; });
+    $$('.add-to-cart').forEach(function (b) {
+      var inCart = load().some(function (i) { return i.id === b.dataset.id; });
+      if (b.dataset.max === '1' || !b.dataset.max) {
+        b.classList.toggle('is-added', inCart);
+        b.textContent = inCart ? 'In cart' : (b.dataset.label || 'Add to cart');
+      }
+    });
+  }
+
+  var toastTimer;
+  function toast(html) {
+    var t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = html;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3500);
+  }
+
+  /* ---------- add to cart ---------- */
+  function addFromButton(b) {
+    var items = load();
+    var max = parseInt(b.dataset.max || '1', 10);
+    var existing = items.filter(function (i) { return i.id === b.dataset.id; })[0];
+    if (existing) {
+      if (existing.qty >= max) { toast('This one-of-a-kind piece is already in your cart. <a href="cart.html">View cart</a>'); return; }
+      existing.qty++;
+    } else {
+      items.push({
+        id: b.dataset.id,
+        name: b.dataset.name,
+        price: parseFloat(b.dataset.price),
+        image: b.dataset.image || '',
+        shipping: b.dataset.shipping || '0',
+        max: max,
+        qty: 1
+      });
+    }
+    save(items);
+    toast('Added <strong>' + esc(b.dataset.name) + '</strong>. <a href="cart.html">View cart &rarr;</a>');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.add-to-cart');
+    if (b && !b.classList.contains('is-added')) { e.preventDefault(); addFromButton(b); }
+    else if (b) { e.preventDefault(); window.location.href = 'cart.html'; }
+  });
+
+  /* ---------- nav ---------- */
+  function initNav() {
+    var t = $('.nav-toggle'), nav = $('.main-nav');
+    if (t && nav) t.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $$('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+
+  /* ---------- generic forms (contact, retreat inquiry, event submit, newsletter) ---------- */
+  function formToObject(form) {
+    var o = {};
+    new FormData(form).forEach(function (v, k) { if (k !== '_gotcha') o[k] = v; });
+    return o;
+  }
+  function mailtoFallback(subject, obj) {
+    var body = Object.keys(obj).map(function (k) { return k + ': ' + obj[k]; }).join('\n');
+    window.location.href = 'mailto:' + (C.orderEmail || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function send(subject, obj) {
+    if (!C.formEndpoint) { mailtoFallback(subject, obj); return Promise.resolve('mailto'); }
+    obj._subject = subject;
+    return fetch(C.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(obj)
+    }).then(function (r) { if (!r.ok) throw new Error('send failed'); return 'sent'; });
+  }
+
+  function initForms() {
+    $$('form[data-mr-form]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form._gotcha && form._gotcha.value) return; // spam trap
+        var sib = form.nextElementSibling;
+        var status = $('.form-status', form) || (sib && sib.classList.contains('form-status') ? sib : null);
+        var btn = $('button[type=submit]', form);
+        if (btn) btn.disabled = true;
+        send(form.dataset.mrForm, formToObject(form)).then(function (how) {
+          if (status) {
+            status.className = 'form-status ok';
+            status.textContent = how === 'mailto'
+              ? 'Your email app should open with your message ready to send. If it does not, email us at ' + C.orderEmail + '.'
+              : 'Thank you! Your message is on its way — we usually reply within 1–2 days.';
+          }
+          if (how === 'sent') form.reset();
+        }).catch(function () {
+          if (status) { status.className = 'form-status err'; status.textContent = 'Something went wrong. Please email us at ' + C.orderEmail + '.'; }
+        }).then(function () { if (btn) btn.disabled = false; });
+      });
+    });
+  }
+
+  /* ---------- cart page ---------- */
+  function pickupOnly(items) { return items.some(function (i) { return i.shipping === 'pickup'; }); }
+
+  function totals(items, method) {
+    var sub = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+    var ship = 0;
+    if (method === 'ship') ship = items.reduce(function (s, i) { return s + (parseFloat(i.shipping) || 0) * i.qty; }, 0);
+    if (method === 'delivery') ship = C.localDeliveryFee || 0;
+    var tax = sub * (C.taxRate || 0);
+    return { sub: sub, ship: ship, tax: tax, total: sub + ship + tax };
+  }
+
+  function renderCart() {
+    var root = $('#cart-root');
+    if (!root) return;
+    var items = load();
+    var list = $('#cart-items');
+    var checkout = $('#checkout');
+
+    if (!items.length) {
+      root.innerHTML = '<div class="empty"><h2>Your cart is empty</h2><p class="muted">Every piece is one of a kind — when it is gone, it is gone.</p><p><a class="btn" href="shop.html">Browse the shop</a></p></div>';
+      return;
+    }
+
+    list.innerHTML = items.map(function (i) {
+      var img = i.image ? '<img src="' + esc(i.image) + '" alt="" loading="lazy">' : '<div class="ph"></div>';
+      var qty = i.max > 1
+        ? '<span class="qty"><button type="button" data-act="dec" data-id="' + esc(i.id) + '" aria-label="Decrease quantity">−</button><span>' + i.qty + '</span><button type="button" data-act="inc" data-id="' + esc(i.id) + '" aria-label="Increase quantity">+</button></span>'
+        : '<span class="small muted">One of a kind</span>';
+      var shipNote = i.shipping === 'pickup' ? 'Local pickup / delivery only' : (parseFloat(i.shipping) ? 'Ships for ' + money(parseFloat(i.shipping)) : 'Free shipping');
+      return '<div class="cart-item"><div>' + img + '</div><div><h3>' + esc(i.name) + '</h3><div class="small muted">' + shipNote + '</div><div style="margin-top:8px">' + qty + '<button type="button" class="link-btn" data-act="rm" data-id="' + esc(i.id) + '">Remove</button></div></div><div class="price">' + money(i.price * i.qty) + '</div></div>';
+    }).join('');
+
+    var shipSel = $('#fulfillment');
+    var shipOpt = $('option[value=ship]', shipSel);
+    var po = pickupOnly(items);
+    shipOpt.disabled = po;
+    shipOpt.textContent = po ? 'Ship to me (not available — cart has a pickup-only piece)' : 'Ship to me';
+    if (po && shipSel.value === 'ship') shipSel.value = 'pickup';
+    $('#delivery-fee').textContent = money(C.localDeliveryFee || 0);
+    $('#address-fields').hidden = shipSel.value === 'pickup';
+    $$('#address-fields input').forEach(function (inp) { inp.required = shipSel.value !== 'pickup' && inp.dataset.req === '1'; });
+
+    var t = totals(items, shipSel.value);
+    $('#t-sub').textContent = money(t.sub);
+    $('#t-ship').textContent = shipSel.value === 'pickup' ? 'Free' : money(t.ship);
+    $('#t-tax').textContent = money(t.tax);
+    $('#t-total').textContent = money(t.total);
+    $('#tax-label').textContent = 'Sales tax (' + ((C.taxRate || 0) * 100).toFixed(1) + '%)';
+    checkout.hidden = false;
+  }
+
+  function initCart() {
+    var root = $('#cart-root');
+    if (!root) return;
+    $('#cart-items').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-act]');
+      if (!b) return;
+      var items = load();
+      var it = items.filter(function (i) { return i.id === b.dataset.id; })[0];
+      if (!it) return;
+      if (b.dataset.act === 'inc' && it.qty < it.max) it.qty++;
+      if (b.dataset.act === 'dec') it.qty--;
+      if (b.dataset.act === 'rm' || it.qty < 1) items = items.filter(function (i) { return i !== it; });
+      save(items);
+      renderCart();
+    });
+    $('#fulfillment').addEventListener('change', renderCart);
+    $('#fulfillment option[value=pickup]').textContent = 'Local pickup — free (' + (C.pickupLocation || 'Madison, WI') + ')';
+    $$('.zelle-recipient').forEach(function (el) { el.textContent = C.zelleRecipient; });
+    $$('.venmo-handle').forEach(function (el) { el.textContent = '@' + C.venmoHandle; });
+
+    $('#checkout').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = e.target;
+      if (form._gotcha && form._gotcha.value) return;
+      var items = load();
+      if (!items.length) return;
+      var method = form.payment.value;
+      var fulfill = form.fulfillment.value;
+      var t = totals(items, fulfill);
+      var orderId = 'MR-' + Date.now().toString(36).toUpperCase().slice(-6);
+      var lines = items.map(function (i) { return i.qty + ' × ' + i.name + ' (' + money(i.price) + ')'; }).join('\n');
+      var order = {
+        order: orderId,
+        name: form.elements.fullname.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        fulfillment: fulfill,
+        address: fulfill === 'pickup' ? 'Local pickup' : [form.address.value, form.city.value, form.state.value, form.zip.value].join(', '),
+        payment: method,
+        items: lines,
+        subtotal: money(t.sub),
+        shipping: money(t.ship),
+        tax: money(t.tax),
+        total: money(t.total),
+        notes: form.notes.value
+      };
+      var btn = $('button[type=submit]', form);
+      btn.disabled = true;
+
+      var done = function (how) {
+        showPayment(order, t.total, how);
+        save([]);
+      };
+      if (C.formEndpoint) {
+        send('New order ' + orderId + ' — ' + money(t.total) + ' via ' + method, order)
+          .then(function () { done('sent'); })
+          .catch(function () { done('mailto-needed'); });
+      } else {
+        done('mailto-needed');
+      }
+    });
+  }
+
+  function showPayment(order, total, how) {
+    var box = $('#cart-root');
+    var amt = total.toFixed(2);
+    var note = 'Made + Remade order ' + order.order;
+    var mailBody = Object.keys(order).map(function (k) { return k + ': ' + order[k]; }).join('\n');
+    var mailHref = 'mailto:' + C.orderEmail + '?subject=' + encodeURIComponent('Order ' + order.order) + '&body=' + encodeURIComponent(mailBody);
+    var html = '<div class="pay-instructions narrow"><span class="eyebrow">Order ' + esc(order.order) + '</span><h2>Thank you, ' + esc(order.name.split(' ')[0]) + '!</h2>';
+    html += '<p>Your total is <strong>' + money(total) + '</strong>. Your pieces are held for you for 24 hours while we wait for payment.</p>';
+
+    if (order.payment === 'venmo') {
+      var vurl = 'https://venmo.com/' + encodeURIComponent(C.venmoHandle) + '?txn=pay&amount=' + amt + '&note=' + encodeURIComponent(note);
+      html += '<h3>Pay with Venmo</h3><p>Send <strong>' + money(total) + '</strong> to <strong>@' + esc(C.venmoHandle) + '</strong> with the note <strong>' + esc(order.order) + '</strong>.</p><p><a class="btn" href="' + vurl + '" target="_blank" rel="noopener">Open Venmo</a></p><p class="small muted">On a phone this opens the Venmo app with the amount filled in.</p>';
+    } else if (order.payment === 'zelle') {
+      html += '<h3>Pay with Zelle</h3><ol><li>Open your bank’s app and choose <strong>Zelle</strong>.</li><li>Send <strong>' + money(total) + '</strong> to <strong>' + esc(C.zelleRecipient) + '</strong> (' + esc(C.zelleName) + ').</li><li>Put <strong>' + esc(order.order) + '</strong> in the memo.</li></ol>';
+    } else {
+      if (C.cardPaymentLink) {
+        var sep = C.cardPaymentLink.indexOf('?') > -1 ? '&' : '?';
+        var curl = C.cardPaymentLink + sep + 'client_reference_id=' + encodeURIComponent(order.order) + '&prefilled_email=' + encodeURIComponent(order.email);
+        html += '<h3>Pay by card</h3><p>Enter <strong>' + money(total) + '</strong> on our secure checkout page. Visa, Mastercard, Amex, Discover, Apple Pay and Google Pay are accepted.</p><p><a class="btn" href="' + esc(curl) + '" target="_blank" rel="noopener">Pay ' + money(total) + ' securely</a></p>';
+      } else {
+        html += '<h3>Pay by card</h3><p>We will email a secure card invoice to <strong>' + esc(order.email) + '</strong> shortly. You can pay it with any major card, Apple Pay or Google Pay.</p>';
+      }
+    }
+
+    if (how === 'mailto-needed') {
+      html += '<hr><p><strong>One more step:</strong> please send us your order details so we can reserve your pieces.</p><p><a class="btn btn-outline" href="' + mailHref + '">Email my order to Made + Remade</a></p>';
+    } else {
+      html += '<p class="small muted">A copy of your order has been sent to us. We will confirm by email once payment arrives.</p>';
+    }
+    html += '<details style="margin-top:18px"><summary>Order summary</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:.9rem">' + esc(mailBody) + '</pre></details></div>';
+    box.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- events filter ---------- */
+  function initEventFilter() {
+    var bar = $('.filter-bar');
+    if (!bar) return;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      $$('.chip', bar).forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      var f = b.dataset.filter;
+      $$('.event').forEach(function (ev) { ev.hidden = f !== 'all' && ev.dataset.type !== f; });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initNav();
+    initForms();
+    initCart();
+    renderCart();
+    initEventFilter();
+    updateCount();
+  });
+})();
