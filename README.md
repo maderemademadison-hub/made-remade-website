@@ -59,7 +59,7 @@ When the site goes live:
 
 ## Before you launch: check these
 
-- [ ] **Shop section names**: Etsy couldn't be reached while building, so the sections are New Animals, Refinished Furniture, Vintage Decor, Kitchen & Stoneware and Custom Furniture. Match them to Etsy.
+- [ ] **Shop sections** match Etsy: Vintage Pottery, Christmas, Easter, Fall Decor, Mid Century Modern, Cottagecore, Dining and Serveware, Bedding, Quilts and Linens. Refinished Furniture and Custom Furniture are website-only, listed under "Furniture". Sections with no photos yet show a "More … on Etsy" card. Replace it with real items as you add them.
 - [ ] **Product prices**: the $45 bunny, $38 owls and $32 swan are placeholders.
 - [ ] **Social links**: `instagram.com/maderemadellc` and the others are guesses. Search and replace `maderemadellc` across all files with your real handles. The Etsy link is real.
 - [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
