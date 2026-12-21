@@ -253,7 +253,16 @@ changed = await update('shop.html', [
   ['ETSY-SECTIONS', sectionsHtml],
   ['ETSY-LD', `  <script type="application/ld+json">\n${ld}\n  </script>`]
 ]) || changed;
-changed = await update('index.html', [['ETSY-NEW', newest.map(it => card(it, '          ')).join('\n')]]) || changed;
+// Home page "Shop by section" tiles: the biggest Etsy sections, shown in Etsy's order.
+const tiles = visible.filter(g => g.id !== 0)
+  .sort((a, b) => b.items.length - a.items.length).slice(0, SETTINGS.homeSectionTiles || 8)
+  .sort((a, b) => groups.indexOf(a) - groups.indexOf(b))
+  .map(g => `          <a class="tile" href="shop.html#${g.slug}"><h3>${esc(g.name)}</h3><p>${g.items.length} ${g.items.length === 1 ? 'piece' : 'pieces'}</p></a>`)
+  .join('\n');
+changed = await update('index.html', [
+  ['ETSY-NEW', newest.map(it => card(it, '          ')).join('\n')],
+  ...(tiles ? [['ETSY-TILES', tiles]] : [])
+]) || changed;
 changed = await update('llms.txt', [['ETSY-LLMS', llms]]) || changed;
 
 const data = { items: items.map(({ id, listingId, title, price, etsyUrl }) => ({ id, listingId, title, price, etsyUrl })) };
