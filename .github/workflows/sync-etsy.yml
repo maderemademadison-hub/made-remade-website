@@ -26,9 +26,26 @@ jobs:
         with:
           node-version: 20
 
+      # Reports where the key came from without ever printing it.
+      - name: Check the Etsy key
+        env:
+          FROM_SECRET: ${{ secrets.ETSY_API_KEY != '' }}
+          FROM_VARIABLE: ${{ vars.ETSY_API_KEY != '' }}
+          KEY: ${{ secrets.ETSY_API_KEY || vars.ETSY_API_KEY }}
+        run: |
+          echo "Repository secret ETSY_API_KEY found: $FROM_SECRET"
+          echo "Repository variable ETSY_API_KEY found: $FROM_VARIABLE"
+          if [ "$FROM_SECRET" != "true" ] && [ "$FROM_VARIABLE" = "true" ]; then
+            echo "::warning::ETSY_API_KEY is saved as a Variable. It works, but please move it to Settings > Secrets and variables > Actions > Secrets."
+          fi
+          if [ -n "$KEY" ]; then
+            case "$KEY" in *:*) echo "Key format: keystring:secret (good)";; *) echo "::warning::Key has no colon. It should be keystring:sharedsecret";; esac
+            echo "Key length: ${#KEY} characters"
+          fi
+
       - name: Pull active listings from Etsy
         env:
-          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY || vars.ETSY_API_KEY }}
         run: node scripts/sync-etsy.mjs
 
       - name: Publish changes
