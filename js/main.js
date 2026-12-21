@@ -73,6 +73,8 @@
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     $$('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    var soc = C.social || {};
+    $$('a[data-social]').forEach(function (a) { if (soc[a.dataset.social]) a.href = soc[a.dataset.social]; });
   }
 
   /* ---------- generic forms (contact, retreat inquiry, event submit, newsletter) ---------- */
@@ -188,7 +190,7 @@
     });
     $('#fulfillment').addEventListener('change', renderCart);
     $('#fulfillment option[value=pickup]').textContent = 'Local pickup — free (' + (C.pickupLocation || 'Madison, WI') + ')';
-    $$('.zelle-recipient').forEach(function (el) { el.textContent = C.zelleRecipient; });
+    $$('.zelle-recipient').forEach(function (el) { el.textContent = C.zelleRecipient || C.zelleName; });
     $$('.venmo-handle').forEach(function (el) { el.textContent = '@' + C.venmoHandle; });
 
     $('#checkout').addEventListener('submit', function (e) {
@@ -246,8 +248,11 @@
     if (order.payment === 'venmo') {
       var vurl = 'https://venmo.com/' + encodeURIComponent(C.venmoHandle) + '?txn=pay&amount=' + amt + '&note=' + encodeURIComponent(note);
       html += '<h3>Pay with Venmo</h3><p>Send <strong>' + money(total) + '</strong> to <strong>@' + esc(C.venmoHandle) + '</strong> with the note <strong>' + esc(order.order) + '</strong>.</p><p><a class="btn" href="' + vurl + '" target="_blank" rel="noopener">Open Venmo</a></p><p class="small muted">On a phone this opens the Venmo app with the amount filled in.</p>';
+      if (C.venmoQr) html += '<p class="small muted">On a computer? Scan this code with your phone’s camera:</p><img class="pay-qr" src="' + esc(C.venmoQr) + '" alt="Venmo QR code for @' + esc(C.venmoHandle) + '" width="240">';
     } else if (order.payment === 'zelle') {
-      html += '<h3>Pay with Zelle</h3><ol><li>Open your bank’s app and choose <strong>Zelle</strong>.</li><li>Send <strong>' + money(total) + '</strong> to <strong>' + esc(C.zelleRecipient) + '</strong> (' + esc(C.zelleName) + ').</li><li>Put <strong>' + esc(order.order) + '</strong> in the memo.</li></ol>';
+      var zTo = C.zelleRecipient ? '<strong>' + esc(C.zelleRecipient) + '</strong> (' + esc(C.zelleName) + ')' : '<strong>' + esc(C.zelleName) + '</strong> by scanning the code below';
+      html += '<h3>Pay with Zelle</h3><ol><li>Open your bank’s app and choose <strong>Zelle</strong>' + (C.zelleQr ? ', then tap the QR-code scanner' : '') + '.</li><li>Send <strong>' + money(total) + '</strong> to ' + zTo + '.</li><li>Put <strong>' + esc(order.order) + '</strong> in the memo.</li></ol>';
+      if (C.zelleQr) html += '<img class="pay-qr" src="' + esc(C.zelleQr) + '" alt="Zelle QR code for ' + esc(C.zelleName) + '" width="240">';
     } else {
       if (C.cardPaymentLink) {
         var sep = C.cardPaymentLink.indexOf('?') > -1 ? '&' : '?';

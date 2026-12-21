@@ -16,11 +16,23 @@ window.MR_CONFIG = {
   formEndpoint: '',
 
   // Venmo username WITHOUT the @. Used to build a pay link with the amount filled in.
-  venmoHandle: 'MadeRemade',
+  venmoHandle: 'maderemade',
+  venmoQr: 'images/pay/venmo-qr.png',
 
-  // Zelle: the email or US mobile number registered with Zelle, and the name shoppers will see.
-  zelleRecipient: 'info@madeandremade.com',
-  zelleName: 'Made + Remade LLC',
+  // Zelle: the name shoppers will see, and your Zelle QR code.
+  // zelleRecipient is optional: put an email or US mobile number here only if you
+  // want it shown as text. Left empty, shoppers scan the QR code instead.
+  zelleName: 'Sara Gilbertson Ley',
+  zelleRecipient: '',
+  zelleQr: 'images/pay/zelle-qr.png',
+
+  // Social links (also written into each page's footer and llms.txt).
+  social: {
+    instagram: 'https://www.instagram.com/madeandremadellc',
+    facebook: 'https://www.facebook.com/share/1FYZGEf31t/',
+    tiktok: 'https://www.tiktok.com/@maderemade',
+    etsy: 'https://www.etsy.com/shop/MadeRemadeLLC'
+  },
 
   // Card payments: paste a Stripe Payment Link or Square checkout link here.
   // Leave empty and card orders will be sent a secure invoice by email instead.
