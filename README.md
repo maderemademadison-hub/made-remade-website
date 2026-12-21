@@ -61,7 +61,8 @@ When the site goes live:
 
 - [ ] **Shop sections** match Etsy: Vintage Pottery, Christmas, Easter, Fall Decor, Mid Century Modern, Cottagecore, Dining and Serveware, Bedding, Quilts and Linens. Refinished Furniture and Custom Furniture are website-only, listed under "Furniture". Sections with no photos yet show a "More … on Etsy" card. Replace it with real items as you add them.
 - [ ] **Product prices**: the $45 bunny, $38 owls and $32 swan are placeholders.
-- [ ] **Social links**: `instagram.com/maderemadellc` and the others are guesses. Search and replace `maderemadellc` across all files with your real handles. The Etsy link is real.
+- [x] **Social links**: Instagram, Facebook, TikTok and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
+- [x] **Venmo and Zelle**: set in `js/config.js`, with QR codes in `images/pay/`. Card payments still need a Stripe or Square link in `cardPaymentLink`.
 - [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
 - [ ] **Retreat details**: location, sleeps, amenities and booking links. These are marked with `EDIT` comments.
 - [ ] **About story**: marked with an `EDIT` comment.
