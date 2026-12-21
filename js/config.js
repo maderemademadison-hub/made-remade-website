@@ -31,6 +31,7 @@ window.MR_CONFIG = {
     instagram: 'https://www.instagram.com/madeandremadellc',
     facebook: 'https://www.facebook.com/share/1FYZGEf31t/',
     tiktok: 'https://www.tiktok.com/@maderemade',
+    pinterest: 'https://pin.it/3tNArnTM4',
     etsy: 'https://www.etsy.com/shop/MadeRemadeLLC'
   },
 

@@ -261,7 +261,7 @@
     var note = 'Made + Remade order ' + order.order;
     var mailBody = Object.keys(order).map(function (k) { return k + ': ' + order[k]; }).join('\n');
     var mailHref = 'mailto:' + C.orderEmail + '?subject=' + encodeURIComponent('Order ' + order.order) + '&body=' + encodeURIComponent(mailBody);
-    var html = '<div class="pay-instructions narrow"><span class="eyebrow">Order ' + esc(order.order) + '</span><h2>Thank you, ' + esc(order.name.split(' ')[0]) + '!</h2>';
+    var html = '<div class="pay-instructions narrow"><span class="eyebrow">Order ' + esc(order.order) + '</span><h2>Thank you, ' + esc(order.name.split(' ')[0]) + '!</h2><p class="script" style="color:var(--gold-dark)">Thank you for giving it a second life.</p>';
     html += '<p>Your total is <strong>' + money(total) + '</strong>. Your pieces are held for you for 24 hours while we wait for payment.</p>';
 
     if (order.payment === 'venmo') {

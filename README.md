@@ -84,7 +84,7 @@ When the site goes live:
 - [x] **Shop sections** come straight from Etsy and update hourly, including the home page's section tiles. Refinished Furniture and Custom Furniture are website-only, listed under "Furniture".
 - [x] **Etsy sync**: running hourly with the `ETSY_API_KEY` secret.
 - [ ] **Find of the Week**: still features the sample swan, owls and bunny. Pick a real Etsy piece.
-- [x] **Social links**: Instagram, Facebook, TikTok and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
+- [x] **Social links**: Instagram, Facebook, TikTok, Pinterest and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
 - [x] **Payments**: Venmo and Zelle (with QR codes in `images/pay/`) and the Square card link are set in `js/config.js`. The Square link must let shoppers enter their own amount.
 - [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
 - [ ] **Retreat details**: location, sleeps, amenities and booking links. These are marked with `EDIT` comments.
