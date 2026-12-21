@@ -312,9 +312,10 @@
     if (!h || document.getElementById(h) || !$('.shop-section')) return;
     var first = h.split('-')[0];
     var t = $$('.shop-section').filter(function (s) { return s.id.indexOf(first) === 0; })[0];
-    if (t) t.scrollIntoView();
+    if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
+  window.addEventListener('load', fixShopAnchor);
   document.addEventListener('DOMContentLoaded', function () {
     fixShopAnchor();
     initNav();
