@@ -34,9 +34,9 @@ window.MR_CONFIG = {
     etsy: 'https://www.etsy.com/shop/MadeRemadeLLC'
   },
 
-  // Card payments: paste a Stripe Payment Link or Square checkout link here.
+  // Card payments: a Square (or Stripe) payment link where the shopper enters the amount.
   // Leave empty and card orders will be sent a secure invoice by email instead.
-  cardPaymentLink: '',
+  cardPaymentLink: 'https://square.link/u/3w0VZppz',
 
   // Sales tax rate applied to the subtotal (0.055 = 5.5%, Wisconsin + Dane County).
   // Confirm with your accountant.

@@ -274,9 +274,11 @@
       if (C.zelleQr) html += '<img class="pay-qr" src="' + esc(C.zelleQr) + '" alt="Zelle QR code for ' + esc(C.zelleName) + '" width="240">';
     } else {
       if (C.cardPaymentLink) {
-        var sep = C.cardPaymentLink.indexOf('?') > -1 ? '&' : '?';
-        var curl = C.cardPaymentLink + sep + 'client_reference_id=' + encodeURIComponent(order.order) + '&prefilled_email=' + encodeURIComponent(order.email);
-        html += '<h3>Pay by card</h3><p>Enter <strong>' + money(total) + '</strong> on our secure checkout page. Visa, Mastercard, Amex, Discover, Apple Pay and Google Pay are accepted.</p><p><a class="btn" href="' + esc(curl) + '" target="_blank" rel="noopener">Pay ' + money(total) + ' securely</a></p>';
+        var curl = C.cardPaymentLink;
+        if (/stripe\.com/.test(curl)) { // Stripe links can carry the order number and email
+          curl += (curl.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(order.order) + '&prefilled_email=' + encodeURIComponent(order.email);
+        }
+        html += '<h3>Pay by card</h3><ol><li>Tap the button below to open our secure Square checkout.</li><li>Enter <strong>' + money(total) + '</strong> as the amount.</li><li>If there is a note field, add your order number <strong>' + esc(order.order) + '</strong>.</li></ol><p class="small muted">Visa, Mastercard, Amex, Discover, Apple Pay and Google Pay are accepted.</p><p><a class="btn" href="' + esc(curl) + '" target="_blank" rel="noopener">Pay ' + money(total) + ' securely</a></p>';
       } else {
         html += '<h3>Pay by card</h3><p>We will email a secure card invoice to <strong>' + esc(order.email) + '</strong> shortly. You can pay it with any major card, Apple Pay or Google Pay.</p>';
       }
