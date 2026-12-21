@@ -81,8 +81,9 @@ When the site goes live:
 
 ## Before you launch: check these
 
-- [ ] **Shop sections** match Etsy: Vintage Pottery, Christmas, Easter, Fall Decor, Mid Century Modern, Cottagecore, Dining and Serveware, Bedding, Quilts and Linens. Refinished Furniture and Custom Furniture are website-only, listed under "Furniture". Sections with no photos yet show a "More … on Etsy" card. Replace it with real items as you add them.
-- [ ] **Etsy sync**: add the `ETSY_API_KEY` secret (see "Etsy sync" above). Until it runs, the shop shows the three sample items.
+- [x] **Shop sections** come straight from Etsy and update hourly, including the home page's section tiles. Refinished Furniture and Custom Furniture are website-only, listed under "Furniture".
+- [x] **Etsy sync**: running hourly with the `ETSY_API_KEY` secret.
+- [ ] **Find of the Week**: still features the sample swan, owls and bunny. Pick a real Etsy piece.
 - [x] **Social links**: Instagram, Facebook, TikTok and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
 - [x] **Venmo and Zelle**: set in `js/config.js`, with QR codes in `images/pay/`. Card payments still need a Stripe or Square link in `cardPaymentLink`.
 - [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.

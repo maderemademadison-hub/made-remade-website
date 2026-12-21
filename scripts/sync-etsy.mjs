@@ -52,13 +52,33 @@ async function getShopId() {
   return shop.shop_id;
 }
 
-async function getActiveListings(shopId) {
-  const all = [];
-  for (let offset = 0; ; offset += 100) {
-    const r = await etsy(`/shops/${shopId}/listings/active?limit=100&offset=${offset}`);
-    all.push(...(r.results || []));
-    if (!r.results || r.results.length < 100 || all.length >= r.count) break;
+// Etsy caps paging for app-key (non-OAuth) requests at the first 100 results, so a shop
+// with more listings is read through several differently sorted views of 100, then section
+// by section, until every active listing has been seen.
+async function getActiveListings(shopId, sections) {
+  const found = new Map();
+  const add = r => { for (const l of r.results || []) if (!l.state || l.state === 'active') found.set(l.listing_id, l); };
+  const first = await etsy(`/shops/${shopId}/listings/active?limit=100&sort_on=created&sort_order=desc`);
+  add(first);
+  const total = first.count || found.size;
+
+  const views = [];
+  for (const sort_on of ['created', 'price', 'updated'])
+    for (const sort_order of ['asc', 'desc'])
+      views.push(`/shops/${shopId}/listings/active?limit=100&sort_on=${sort_on}&sort_order=${sort_order}`);
+  for (const s of sections)
+    for (const sort_order of ['desc', 'asc'])
+      for (const sort_on of ['created', 'price'])
+        views.push(`/shops/${shopId}/shop-sections/listings?shop_section_ids=${s.shop_section_id}&limit=100&sort_on=${sort_on}&sort_order=${sort_order}`);
+
+  for (const path of views) {
+    if (found.size >= total) break;
+    try { add(await etsy(path)); } catch (e) { console.warn('skipped a view:', e.message.slice(0, 160)); }
   }
+  if (found.size < total) {
+    console.warn(`::warning::Found ${found.size} of ${total} active Etsy listings. The rest will not show on the website until Etsy allows reading them.`);
+  }
+  const all = [...found.values()];
   // The shop listing endpoint has no images, so fetch them in batches of 100.
   const images = new Map();
   for (let i = 0; i < all.length; i += 100) {
@@ -175,7 +195,7 @@ async function update(file, edits) {
 const shopId = await getShopId();
 const sectionsRaw = (await etsy(`/shops/${shopId}/sections`)).results || [];
 const sectionsById = new Map(sectionsRaw.map(s => [s.shop_section_id, s]));
-const listings = await getActiveListings(shopId);
+const listings = await getActiveListings(shopId, sectionsRaw);
 const items = listings.filter(l => l.state === undefined || l.state === 'active').map(l => toItem(l, sectionsById));
 
 // Safety net: never wipe the shop because of a bad API response.
@@ -233,7 +253,16 @@ changed = await update('shop.html', [
   ['ETSY-SECTIONS', sectionsHtml],
   ['ETSY-LD', `  <script type="application/ld+json">\n${ld}\n  </script>`]
 ]) || changed;
-changed = await update('index.html', [['ETSY-NEW', newest.map(it => card(it, '          ')).join('\n')]]) || changed;
+// Home page "Shop by section" tiles: the biggest Etsy sections, shown in Etsy's order.
+const tiles = visible.filter(g => g.id !== 0)
+  .sort((a, b) => b.items.length - a.items.length).slice(0, SETTINGS.homeSectionTiles || 8)
+  .sort((a, b) => groups.indexOf(a) - groups.indexOf(b))
+  .map(g => `          <a class="tile" href="shop.html#${g.slug}"><h3>${esc(g.name)}</h3><p>${g.items.length} ${g.items.length === 1 ? 'piece' : 'pieces'}</p></a>`)
+  .join('\n');
+changed = await update('index.html', [
+  ['ETSY-NEW', newest.map(it => card(it, '          ')).join('\n')],
+  ...(tiles ? [['ETSY-TILES', tiles]] : [])
+]) || changed;
 changed = await update('llms.txt', [['ETSY-LLMS', llms]]) || changed;
 
 const data = { items: items.map(({ id, listingId, title, price, etsyUrl }) => ({ id, listingId, title, price, etsyUrl })) };
