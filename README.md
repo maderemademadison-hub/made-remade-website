@@ -35,6 +35,28 @@ When a piece sells, delete its block, or swap the button for `<span class="badge
 
 **Shop sections:** each `<section class="shop-section">` is one Etsy section. Rename them and reorder them to match Etsy exactly. Keep each section's sidebar link (`href="#section-id"`) matching its section `id`.
 
+## Etsy sync (automatic shop updates)
+
+Every hour, a GitHub Action (`.github/workflows/sync-etsy.yml`) runs `scripts/sync-etsy.mjs`. The script reads your **active** Etsy listings and rebuilds the shop page, the home page's "New arrivals" and the listing summary in `llms.txt`, all in your Etsy section order. When something sells on Etsy, it disappears from the website within the hour. It is also removed from any shopper's cart.
+
+**One-time setup:**
+
+1. Go to https://www.etsy.com/developers/register and create an app. Any name works, e.g. "Made + Remade website". Etsy gives you a **keystring** and a **shared secret**. A new app can take a few days to be approved.
+2. In GitHub, open this repository's **Settings → Secrets and variables → Actions → New repository secret**.
+   - Name: `ETSY_API_KEY`
+   - Value: your keystring, a colon, then your shared secret, e.g. `abc123:xyz789`
+3. Open the **Actions** tab → **Sync Etsy listings** → **Run workflow** to run it now, without waiting for the hour.
+
+**Settings** are in `data/etsy-sync-settings.json`: the shop name, the shipping cost charged at checkout (`defaultShipping`), any Etsy sections that are pickup-only, and how many new arrivals the home page shows.
+
+**Things to know:**
+
+- Don't edit the shop page between the `ETSY-...:START` / `END` markers by hand. The next sync overwrites it. Change listings on Etsy instead.
+- Website prices are your Etsy prices.
+- If something sells on the **website**, deactivate it on Etsy (or mark it sold) so it isn't sold twice. It then drops off the site at the next sync.
+- If the Etsy key is wrong or Etsy is down, the run fails and GitHub emails you. The website stays as it was.
+- GitHub pauses scheduled jobs after 60 days with no repository activity. If it ever stops, open the Actions tab and re-enable it.
+
 ## 3. Weekly updates
 
 - **Find of the Week**: in `find-of-the-week.html`, change the photo, the date, the story and the button. Move last week's find into "Past finds".
@@ -60,10 +82,10 @@ When the site goes live:
 ## Before you launch: check these
 
 - [ ] **Shop sections** match Etsy: Vintage Pottery, Christmas, Easter, Fall Decor, Mid Century Modern, Cottagecore, Dining and Serveware, Bedding, Quilts and Linens. Refinished Furniture and Custom Furniture are website-only, listed under "Furniture". Sections with no photos yet show a "More … on Etsy" card. Replace it with real items as you add them.
-- [ ] **Product prices**: the $45 bunny, $38 owls and $32 swan are placeholders.
+- [ ] **Etsy sync**: add the `ETSY_API_KEY` secret (see "Etsy sync" above). Until it runs, the shop shows the three sample items.
 - [x] **Social links**: Instagram, Facebook, TikTok and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
 - [x] **Venmo and Zelle**: set in `js/config.js`, with QR codes in `images/pay/`. Card payments still need a Stripe or Square link in `cardPaymentLink`.
 - [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
 - [ ] **Retreat details**: location, sleeps, amenities and booking links. These are marked with `EDIT` comments.
 - [ ] **About story**: marked with an `EDIT` comment.
-- [ ] **Events**: replace the three sample events.
+- [x] **Events**: the re:Craft and Relic Winter Market (Feb 6–7, 2027) is listed.

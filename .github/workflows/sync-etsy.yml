@@ -1,0 +1,44 @@
+# Keeps the website shop in step with the Etsy shop: new listings appear,
+# sold or deactivated listings disappear. Runs every hour and on demand
+# (Actions tab → "Sync Etsy listings" → Run workflow).
+name: Sync Etsy listings
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etsy-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pull active listings from Etsy
+        env:
+          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+        run: node scripts/sync-etsy.mjs
+
+      - name: Publish changes
+        run: |
+          git add shop.html index.html llms.txt data/etsy-listings.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Website already matches Etsy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync shop with Etsy listings"
+          git push
