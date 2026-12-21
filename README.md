@@ -27,7 +27,8 @@ Copy an `<article class="product">` block and change the image, title and descri
 
 - `data-id`: a unique short name, e.g. `oak-dresser`
 - `data-price`: the price as a plain number, e.g. `245`
-- `data-shipping`: the shipping cost in dollars, or `pickup` for furniture
+- `data-shipping`: `calc` for items that ship (free over $35, otherwise by weight and ZIP), or `pickup` for furniture
+- `data-weight`: optional, the packed weight in ounces
 - `data-image`: the photo path
 
 Put web-sized photos (about 1200 px wide) in `images/web/`.
@@ -37,7 +38,16 @@ When a piece sells, delete its block, or swap the button for `<span class="badge
 
 ## Etsy sync (automatic shop updates)
 
-Every hour, a GitHub Action (`.github/workflows/sync-etsy.yml`) runs `scripts/sync-etsy.mjs`. The script reads your **active** Etsy listings and rebuilds the shop page, the home page's "New arrivals" and the listing summary in `llms.txt`, all in your Etsy section order. When something sells on Etsy, it disappears from the website within the hour. It is also removed from any shopper's cart.
+Every hour, a GitHub Action (`.github/workflows/sync-etsy.yml`) runs `scripts/sync-etsy.mjs`. The script reads your **active** Etsy listings and builds, in your Etsy section order:
+
+- a page for every listing at `/item/<id>-<title>` with all photos, the full description, era, materials, size, your Etsy **tags** (shown on the page and in the search markup), shipping and returns
+- a page for every section at `/collections/<section>` with its most-used tags
+- the shop page (8 pieces per section, with "See all" links), the home page's "New arrivals", section tiles and Etsy reviews
+- `sitemap.xml` (every page and product photo), `llms.txt` (every item with its tags, for AI assistants) and `feeds/google-products.xml` (a product feed for Google, Pinterest and Facebook/Instagram shopping)
+
+When something sells on Etsy, its page and card disappear within the hour, and it is removed from any shopper's cart. After each change, the Action pings IndexNow so Bing, Copilot and ChatGPT search pick up new finds quickly.
+
+**Tags matter:** the words in your Etsy tags, titles and descriptions are what Google and AI assistants match. Use all 13 tags on Etsy, with what a shopper would type ("1970s pottery vase", "cottagecore decor"), and fill in "when made", materials, weight and size on each listing.
 
 **One-time setup:**
 
@@ -47,7 +57,18 @@ Every hour, a GitHub Action (`.github/workflows/sync-etsy.yml`) runs `scripts/sy
    - Value: your keystring, a colon, then your shared secret, e.g. `abc123:xyz789`
 3. Open the **Actions** tab → **Sync Etsy listings** → **Run workflow** to run it now, without waiting for the hour.
 
-**Settings** are in `data/etsy-sync-settings.json`: the shop name, the shipping cost charged at checkout (`defaultShipping`), any Etsy sections that are pickup-only, and how many new arrivals the home page shows.
+**Settings** are in `data/etsy-sync-settings.json`: the shop name, the website address, shipping (free-over amount, ship-from address, default weight and box), the return window, any Etsy sections that are pickup-only, and how many new arrivals the home page shows.
+
+## Shipping (free over $35, otherwise by weight and ZIP)
+
+Orders of $35 or more ship free in the U.S. Under $35, the cart asks `/api/shipping-quote` (a Cloudflare Pages Function in `functions/api/shipping-quote.js`) for a live USPS Ground Advantage rate from 53705 to the shopper's ZIP. It uses the weight and size on each Etsy listing, plus 8 oz of packing (items with no weight count as 2 lb).
+
+One-time setup:
+
+1. Create a free account at https://goshippo.com and copy your **live API token** (Settings → API).
+2. In Cloudflare: Workers & Pages → made-remade-website → Settings → Variables and secrets → Add, type **Secret**, name `SHIPPO_API_TOKEN`, value the token. Then redeploy (Deployments → ⋯ → Retry deployment).
+
+Until it's set up, shoppers under $35 can still order: the site tells them you'll email the shipping cost before they pay.
 
 **Things to know:**
 
@@ -68,14 +89,19 @@ The site already includes:
 
 - `llms.txt`: a plain-language summary of the business written for AI assistants (ChatGPT, Claude, Perplexity and others)
 - `robots.txt`: explicitly welcomes search and AI crawlers, and points to the sitemap
-- `sitemap.xml`: update `lastmod` when you change pages
+- `sitemap.xml`: rebuilt every hour with every item page and photo
+- a page per item and per section, each with Product or CollectionPage markup, price, condition, free-shipping and 7-day-return details, and your Etsy tags
+- `feeds/google-products.xml`: product feed for Google Merchant Center (free listings in Google Shopping, Images and Lens), Pinterest catalogs and Meta catalogs
+- IndexNow (`<key>.txt` in the root): notifies Bing and others of changed pages
 - schema.org structured data (JSON-LD) on every page: business, address, payment methods, products with prices, FAQ, events, vacation rental, articles
 - a meta description, a canonical URL and social share (Open Graph) tags on every page
 - FAQ sections written as direct questions and answers, which AI tools quote
 
 When the site goes live:
 
-- Submit the sitemap in Google Search Console and Bing Webmaster Tools. Bing powers ChatGPT search and Copilot.
+- Submit `https://madeandremade.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Bing powers ChatGPT search and Copilot.
+- Google Merchant Center: add `https://madeandremade.com/feeds/google-products.xml` as a scheduled feed (daily). Under Shipping and returns, add a U.S. shipping service with carrier-calculated USPS rates from 53705, free over $35, and a 7-day return policy.
+- Pinterest: claim the website, then Catalogs → add the same feed URL. Item pages carry Rich Pin price tags automatically.
 - Claim your Google Business Profile with the same name, address and email as the site.
 - Keep the business name, address and links identical everywhere: Etsy, Instagram, Facebook and Google.
 

@@ -46,11 +46,14 @@ jobs:
       - name: Pull active listings from Etsy
         env:
           ETSY_API_KEY: ${{ secrets.ETSY_API_KEY || vars.ETSY_API_KEY }}
+          INDEXNOW_OUT: ${{ runner.temp }}/changed-urls.txt
         run: node scripts/sync-etsy.mjs
 
       - name: Publish changes
         run: |
-          git add shop.html index.html llms.txt data/etsy-listings.json 2>/dev/null || true
+          for p in shop.html index.html llms.txt sitemap.xml item collections feeds data/etsy-listings.json; do
+            git add -A -- "$p" 2>/dev/null || true
+          done
           if git diff --cached --quiet; then
             echo "Website already matches Etsy."
             exit 0
@@ -59,3 +62,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Sync shop with Etsy listings"
           git push
+
+      # Tells Bing, Yandex, Naver, Seznam and other IndexNow search engines (which also feed
+      # ChatGPT search and Copilot) which pages changed, so new finds show up in hours, not weeks.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        env:
+          LIST: ${{ runner.temp }}/changed-urls.txt
+        run: |
+          [ -s "$LIST" ] || { echo "No changed pages."; exit 0; }
+          sleep 90  # give Cloudflare Pages time to publish the new pages
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("data/etsy-sync-settings.json", "utf8"));
+            const site = new URL(s.siteUrl);
+            const urls = fs.readFileSync(process.env.LIST, "utf8").split("\n").filter(Boolean).slice(0, 10000);
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "content-type": "application/json; charset=utf-8" },
+              body: JSON.stringify({ host: site.host, key: s.indexNowKey, keyLocation: site.origin + "/" + s.indexNowKey + ".txt", urlList: urls })
+            }).then(r => console.log("IndexNow:", r.status, urls.length, "URLs"));
+          '

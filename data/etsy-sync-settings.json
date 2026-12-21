@@ -2,7 +2,32 @@
   "shopName": "MadeRemadeLLC",
   "shopId": null,
   "siteUrl": "https://madeandremade.com",
-  "defaultShipping": 12,
+  "newArrivalsCount": 6,
+  "homeSectionTiles": 8,
+  "shopPreviewPerSection": 8,
   "pickupOnlySections": [],
-  "newArrivalsCount": 6
+  "returnPolicyDays": 7,
+  "shipping": {
+    "freeOver": 35,
+    "country": "US",
+    "from": {
+      "name": "Made + Remade",
+      "street1": "50 S Eau Claire Ave",
+      "city": "Madison",
+      "state": "WI",
+      "zip": "53705",
+      "country": "US"
+    },
+    "defaultItemWeightOz": 32,
+    "packagingWeightOz": 8,
+    "defaultBoxInches": [
+      12,
+      10,
+      6
+    ],
+    "preferredServices": [
+      "usps_ground_advantage"
+    ]
+  },
+  "indexNowKey": "d2a260ac532aa5e5c67c4e56fcb43882"
 }
