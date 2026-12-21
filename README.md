@@ -85,7 +85,7 @@ When the site goes live:
 - [x] **Etsy sync**: running hourly with the `ETSY_API_KEY` secret.
 - [ ] **Find of the Week**: still features the sample swan, owls and bunny. Pick a real Etsy piece.
 - [x] **Social links**: Instagram, Facebook, TikTok and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
-- [x] **Venmo and Zelle**: set in `js/config.js`, with QR codes in `images/pay/`. Card payments still need a Stripe or Square link in `cardPaymentLink`.
+- [x] **Payments**: Venmo and Zelle (with QR codes in `images/pay/`) and the Square card link are set in `js/config.js`. The Square link must let shoppers enter their own amount.
 - [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
 - [ ] **Retreat details**: location, sleeps, amenities and booking links. These are marked with `EDIT` comments.
 - [ ] **About story**: marked with an `EDIT` comment.
