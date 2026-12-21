@@ -173,9 +173,28 @@
     checkout.hidden = false;
   }
 
+  // Drop Etsy items from the cart once they have sold on Etsy.
+  function pruneSold() {
+    if (!window.fetch) return;
+    var items = load();
+    if (!items.some(function (i) { return i.id.indexOf('etsy-') === 0; })) return;
+    fetch('data/etsy-listings.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !data.items) return;
+      var live = {};
+      data.items.forEach(function (i) { live[i.id] = true; });
+      var cur = load();
+      var gone = cur.filter(function (i) { return i.id.indexOf('etsy-') === 0 && !live[i.id]; });
+      if (!gone.length) return;
+      save(cur.filter(function (i) { return gone.indexOf(i) === -1; }));
+      renderCart();
+      toast('Sorry, ' + gone.map(function (i) { return '<strong>' + esc(i.name) + '</strong>'; }).join(', ') + (gone.length > 1 ? ' have' : ' has') + ' sold and ' + (gone.length > 1 ? 'were' : 'was') + ' removed from your cart.');
+    }).catch(function () {});
+  }
+
   function initCart() {
     var root = $('#cart-root');
     if (!root) return;
+    pruneSold();
     $('#cart-items').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-act]');
       if (!b) return;
@@ -286,7 +305,18 @@
     });
   }
 
+  // Section links from other pages (e.g. shop.html#bedding) still land in the right
+  // place if the Etsy section is named a little differently (e.g. #bedding-quilts-and-linens).
+  function fixShopAnchor() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h || document.getElementById(h) || !$('.shop-section')) return;
+    var first = h.split('-')[0];
+    var t = $$('.shop-section').filter(function (s) { return s.id.indexOf(first) === 0; })[0];
+    if (t) t.scrollIntoView();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    fixShopAnchor();
     initNav();
     initForms();
     initCart();

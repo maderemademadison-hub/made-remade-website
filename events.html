@@ -121,6 +121,41 @@
           "item": "https://madeandremade.com/events.html"
         }
       ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://madeandremade.com/events.html#recraft-relic-winter-market-2027",
+      "name": "re:Craft and Relic Winter Market",
+      "startDate": "2027-02-06T11:00:00-06:00",
+      "endDate": "2027-02-07T16:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "description": "Made + Remade sells vintage pottery, cottagecore decor, quilts, linens and more at the re:Craft and Relic Winter Market, an indoor market with 150+ artists, makers and vintage curators. General admission 11am-4pm both days.",
+      "location": {
+        "@type": "Place",
+        "name": "Milwaukee County Sports Complex",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "6000 W Ryan Rd",
+          "addressLocality": "Franklin",
+          "addressRegion": "WI",
+          "postalCode": "53132",
+          "addressCountry": "US"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "re:Craft and Relic",
+        "url": "https://www.recraftandrelic.com/"
+      },
+      "performer": {
+        "@id": "https://madeandremade.com/#business"
+      },
+      "url": "https://www.facebook.com/events/1407288551508762/",
+      "sameAs": [
+        "https://www.facebook.com/events/1407288551508762/",
+        "https://www.recraftandrelic.com/winter-market"
+      ]
     }
   ]
 }
@@ -169,38 +204,19 @@
           <button class="chip" data-filter="market" aria-pressed="false">Markets</button>
           <button class="chip" data-filter="community" aria-pressed="false">Community</button>
         </div>
-        <!-- EDIT: copy an <article class="event"> block for each event. Remove class "is-sample" and the word "Sample" for real events.
+        <!-- EDIT: copy an <article class="event"> block for each event. Add class "is-sample" only for placeholder events.
              data-type must be one of: popup, show, market, community.
-             For best AI/search visibility, also add each real event to the EVENTS list in the structured data (see README). -->
-        <article class="event is-sample" data-type="popup">
-          <div class="event-date"><span class="m">Dec</span><span class="d">20</span></div>
-          <div>
-            <span class="badge">Pop-ups</span>
-            <h3>Holiday Vintage Pop-Up</h3>
-            <p><time datetime="2026-12-20">Dec 20</time> &middot; Made + Remade Studio, 50 S Eau Claire Ave, Madison</p>
-            <p>Last-minute vintage gifts, refinished furniture and the full animal collection. Sample event — replace with real details.</p>
-          </div>
-          <a class="btn btn-small btn-outline" href="contact.html?topic=events">Details</a>
-        </article>
-        <article class="event is-sample" data-type="market">
-          <div class="event-date"><span class="m">Jan</span><span class="d">17</span></div>
+             For best AI/search visibility, also add each event as an "Event" entry in the application/ld+json block at the top of this page. -->
+        <article class="event" data-type="market" id="recraft-relic-winter-market-2027">
+          <div class="event-date"><span class="m">Feb</span><span class="d">6–7</span></div>
           <div>
             <span class="badge">Markets</span>
-            <h3>Winter Vintage Market</h3>
-            <p><time datetime="2027-01-17">Jan 17</time> &middot; Madison, WI</p>
-            <p>Find our booth among Madison's best vintage sellers. Sample event — replace with real details.</p>
+            <h3>re:Craft and Relic Winter Market</h3>
+            <p><time datetime="2027-02-06T11:00">Sat., Feb. 6</time> &amp; <time datetime="2027-02-07T11:00">Sun., Feb. 7, 2027</time> &middot; 11am–4pm both days</p>
+            <p>Milwaukee County Sports Complex, 6000 W Ryan Rd, Franklin, WI 53132</p>
+            <p>Find Made + Remade among 150+ artists, makers and vintage curators at one of Wisconsin's biggest indoor markets, with food trucks and live music. We'll bring vintage pottery, cottagecore finds, quilts, linens and more.</p>
           </div>
-          <a class="btn btn-small btn-outline" href="contact.html?topic=events">Details</a>
-        </article>
-        <article class="event is-sample" data-type="community">
-          <div class="event-date"><span class="m">Feb</span><span class="d">07</span></div>
-          <div>
-            <span class="badge">Community</span>
-            <h3>Vintage Community Swap & Meetup</h3>
-            <p><time datetime="2027-02-07">Feb 7</time> &middot; Madison, WI</p>
-            <p>Bring a piece, swap a piece, and meet fellow vintage lovers. Sample event — replace with real details.</p>
-          </div>
-          <a class="btn btn-small btn-outline" href="contact.html?topic=events">Details</a>
+          <a class="btn btn-small btn-outline" href="https://www.facebook.com/events/1407288551508762/" target="_blank" rel="noopener">Event details</a>
         </article>
         <p class="center muted small" style="margin-top:26px">Dates change — follow us on Instagram for same-day updates.</p>
       </div>

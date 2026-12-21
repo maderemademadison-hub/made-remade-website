@@ -255,3 +255,6 @@ textarea { min-height: 140px; resize: vertical; }
 .product img, .card-img, .hero-img, .fotw-img { height: auto; }
 @media (max-width: 600px) { .announce { font-size: .68rem; letter-spacing: .06em; padding: 6px 12px; } }
 .pay-qr { width: 280px; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 8px; margin: 6px 0 14px; }
+.product h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.product .desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.etsy-link { color: var(--muted); align-self: flex-start; }

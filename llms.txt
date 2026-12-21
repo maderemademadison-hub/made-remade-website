@@ -20,6 +20,16 @@ Key facts:
 - [About Us](https://madeandremade.com/about.html): Story, values and services
 - [Contact Us](https://madeandremade.com/contact.html): Questions, custom furniture, refinishing, retreat and event inquiries
 
+## Items for sale right now
+
+<!-- ETSY-LLMS:START -->
+See the shop: https://madeandremade.com/shop.html
+<!-- ETSY-LLMS:END -->
+
+## Upcoming events
+
+- re:Craft and Relic Winter Market: February 6-7, 2027, 11am-4pm both days, Milwaukee County Sports Complex, 6000 W Ryan Rd, Franklin, WI 53132. Made + Remade is a vendor. Details: https://www.facebook.com/events/1407288551508762/
+
 ## Social
 
 - [Etsy](https://www.etsy.com/shop/MadeRemadeLLC)
