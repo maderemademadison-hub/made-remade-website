@@ -70,6 +70,8 @@ One-time setup:
 
 Until it's set up, shoppers under $35 can still order: the site tells them you'll email the shipping cost before they pay.
 
+**Labels:** every website order that ships is also sent to your Shippo dashboard (Orders), with the customer's address, the items, the weight and the box size (in the order notes), by `functions/api/shippo-order.js`. No label is bought automatically. When the payment arrives, open the order in Shippo, check the box size, and click **Buy label**. Etsy orders can come into Shippo too: Shippo → Settings → Stores & Apps → Etsy.
+
 **Things to know:**
 
 - Don't edit the shop page between the `ETSY-...:START` / `END` markers by hand. The next sync overwrites it. Change listings on Etsy instead.
