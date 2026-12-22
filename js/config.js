@@ -7,13 +7,13 @@ window.MR_CONFIG = {
   businessName: 'Made + Remade LLC',
 
   // Where order and contact-form notifications go.
-  orderEmail: 'info@madeandremade.com',
+  orderEmail: 'info@maderemademadison.com',
 
   // Optional but recommended: a free Formspree form endpoint
   // (https://formspree.io) so orders and messages arrive by email
   // without the shopper's email app opening. Example:
   // formEndpoint: 'https://formspree.io/f/abcdwxyz',
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/mqpbyrjy',
 
   // Venmo username WITHOUT the @. Used to build a pay link with the amount filled in.
   venmoHandle: 'maderemade',
