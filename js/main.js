@@ -336,8 +336,14 @@
     else html += '<p>Your total is <strong>' + money(total) + '</strong>. Your pieces are held for you for 24 hours while we wait for payment.</p>';
 
     if (order.payment === 'venmo') {
-      var vurl = 'https://venmo.com/' + encodeURIComponent(C.venmoHandle) + '?txn=pay&amount=' + amt + '&note=' + encodeURIComponent(note);
-      html += '<h3>Pay with Venmo</h3><p>Send <strong>' + money(total) + '</strong> to <strong>@' + esc(C.venmoHandle) + '</strong> with the note <strong>' + esc(order.order) + '</strong>.</p><p><a class="btn" href="' + vurl + '" target="_blank" rel="noopener">Open Venmo</a></p><p class="small muted">On a phone this opens the Venmo app with the amount filled in.</p>';
+      // venmo:// opens the app on phones; the account.venmo.com link is the web fallback.
+      var vq = 'txn=pay&recipients=' + encodeURIComponent(C.venmoHandle) + '&amount=' + amt + '&note=' + encodeURIComponent(note);
+      var vapp = 'venmo://paycharge?' + vq;
+      var vweb = 'https://account.venmo.com/pay?' + vq;
+      var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      html += '<h3>Pay with Venmo</h3><p>Send <strong>' + money(total) + '</strong> to <strong>@' + esc(C.venmoHandle) + '</strong> with the note <strong>' + esc(order.order) + '</strong>.</p>';
+      html += '<p><a class="btn" id="venmo-open" href="' + esc(phone ? vapp : vweb) + '"' + (phone ? '' : ' target="_blank" rel="noopener"') + '>Open Venmo</a></p>';
+      html += '<p class="small muted">' + (phone ? 'This opens the Venmo app with the amount and note filled in. No app? <a href="' + esc(vweb) + '" target="_blank" rel="noopener">Pay on venmo.com</a>.' : 'This opens venmo.com with the amount and note filled in.') + ' Or open Venmo yourself and search for <strong>@' + esc(C.venmoHandle) + '</strong>.</p>';
       if (C.venmoQr) html += '<p class="small muted">On a computer? Scan this code with your phone’s camera:</p><img class="pay-qr" src="' + esc(C.venmoQr) + '" alt="Venmo QR code for @' + esc(C.venmoHandle) + '" width="240">';
     } else if (order.payment === 'zelle') {
       var zTo = C.zelleRecipient ? '<strong>' + esc(C.zelleRecipient) + '</strong> (' + esc(C.zelleName) + ')' : '<strong>' + esc(C.zelleName) + '</strong> by scanning the code below';
@@ -362,6 +368,17 @@
     }
     html += '<details style="margin-top:18px"><summary>Order summary</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:.9rem">' + esc(mailBody) + '</pre></details></div>';
     box.innerHTML = html;
+    var vo = $('#venmo-open');
+    if (vo && /^venmo:/.test(vo.getAttribute('href'))) {
+      // If the app isn't installed nothing happens, so fall back to the website.
+      vo.addEventListener('click', function () {
+        var left = false;
+        var onHide = function () { left = true; };
+        document.addEventListener('visibilitychange', onHide, { once: true });
+        window.addEventListener('pagehide', onHide, { once: true });
+        setTimeout(function () { if (!left && !document.hidden) window.location.href = vweb; }, 1800);
+      });
+    }
     window.scrollTo(0, 0);
   }
 
