@@ -43,14 +43,15 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const subtotal = lines.reduce((s, l) => s + (l.item ? l.item.price * l.qty : 0), 0);
   if (ship.freeOver != null && subtotal >= ship.freeOver) return json({ amount: 0, service: 'Free shipping', free: true });
 
-  // Package: item weights plus packing materials; a box big enough for the largest piece.
+  // Package: item weights plus packing materials. The box fits the largest piece with 1" of padding
+  // on each side; more pieces stack on top. Pieces with no size on Etsy count as the default box.
   const defWeight = ship.defaultItemWeightOz || 32;
   const weightOz = lines.reduce((s, l) => s + (l.item?.weightOz || defWeight) * l.qty, 0) + (ship.packagingWeightOz || 8);
-  let box = [...(ship.defaultBoxInches || [12, 10, 6])].sort((a, b) => b - a);
+  const defBox = [...(ship.defaultBoxInches || [12, 10, 6])].sort((a, b) => b - a);
+  let box = null;
   for (const l of lines) {
-    if (!l.item?.dims) continue;
-    const d = [...l.item.dims].sort((a, b) => b - a).map(x => x + 2); // 1" of padding on each side
-    box = box.map((x, i) => Math.max(x, d[i]));
+    const d = l.item?.dims ? [...l.item.dims].sort((a, b) => b - a).map(x => x + 2) : defBox;
+    for (let n = 0; n < l.qty; n++) box = box ? [Math.max(box[0], d[0]), Math.max(box[1], d[1]), box[2] + d[2] - (l.item?.dims ? 2 : 0)] : [...d];
   }
   box = box.map(x => Math.ceil(x));
 
