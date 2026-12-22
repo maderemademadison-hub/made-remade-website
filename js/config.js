@@ -13,7 +13,7 @@ window.MR_CONFIG = {
   // (https://formspree.io) so orders and messages arrive by email
   // without the shopper's email app opening. Example:
   // formEndpoint: 'https://formspree.io/f/abcdwxyz',
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/mqpbyrjy',
 
   // Venmo username WITHOUT the @. Used to build a pay link with the amount filled in.
   venmoHandle: 'maderemade',
