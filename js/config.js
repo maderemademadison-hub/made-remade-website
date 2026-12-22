@@ -17,14 +17,14 @@ window.MR_CONFIG = {
 
   // Venmo username WITHOUT the @. Used to build a pay link with the amount filled in.
   venmoHandle: 'maderemade',
-  venmoQr: 'images/pay/venmo-qr.png',
+  venmoQr: '/images/pay/venmo-qr.png',
 
   // Zelle: the name shoppers will see, and your Zelle QR code.
   // zelleRecipient is optional: put an email or US mobile number here only if you
   // want it shown as text. Left empty, shoppers scan the QR code instead.
   zelleName: 'Sara Gilbertson Ley',
   zelleRecipient: '',
-  zelleQr: 'images/pay/zelle-qr.png',
+  zelleQr: '/images/pay/zelle-qr.png',
 
   // Social links (also written into each page's footer and llms.txt).
   social: {
@@ -43,8 +43,10 @@ window.MR_CONFIG = {
   // Confirm with your accountant.
   taxRate: 0.055,
 
-  // Shipping. Each product sets its own shipping cost with data-shipping="12"
-  // or data-shipping="pickup" for local-pickup-only pieces (furniture).
+  // Shipping. Orders at or over freeShippingOver ship free in the U.S. Under it, the cart asks
+  // /api/shipping-quote for a USPS rate by weight and ZIP (needs SHIPPO_API_TOKEN in Cloudflare;
+  // see README). Products marked data-shipping="pickup" (furniture) can't be shipped.
+  freeShippingOver: 35,
   localDeliveryFee: 35,          // Madison-area delivery for pickup-only pieces
   pickupLocation: '50 S Eau Claire Ave, Madison, WI'
 };

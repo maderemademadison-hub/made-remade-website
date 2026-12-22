@@ -3,7 +3,8 @@
 
 User-agent: *
 Allow: /
-Disallow: /cart.html
+Disallow: /cart
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /

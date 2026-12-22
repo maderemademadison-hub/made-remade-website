@@ -18,13 +18,13 @@
   <meta name="geo.placename" content="Madison, Wisconsin">
   <link rel="alternate" type="text/plain" title="Site summary for AI assistants" href="/llms.txt">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png">
-  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
   <meta name="theme-color" content="#292a25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cardo:ital,wght@0,400;1,400&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,10 +63,6 @@
         {
           "@type": "Country",
           "name": "United States"
-        },
-        {
-          "@type": "Country",
-          "name": "Canada"
         }
       ],
       "paymentAccepted": "Venmo, Zelle, Credit Card, Debit Card, Apple Pay, Google Pay",
@@ -141,7 +137,15 @@
           "name": "Do you ship?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Small decor items ship within the United States and to Canada. Furniture is local pickup or Madison-area delivery."
+            "text": "Yes, within the United States. Shipping is free on orders of $35 or more. Under $35, shipping is calculated at checkout from the package weight and your ZIP code; orders ship from Madison, Wisconsin (53705). Furniture is local pickup or Madison-area delivery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I return an item?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Returns are accepted within 7 days of delivery. Contact us within that time and we will help you send the item back by mail."
           }
         },
         {
@@ -168,26 +172,26 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announce">Curated vintage <span class="plus">+</span> Restored heirlooms <span class="plus">+</span> Piece by piece <span class="sep">&middot;</span> <a href="shop.html">Find the next treasure</a></div>
+  <div class="announce">Curated vintage <span class="plus">+</span> Restored heirlooms <span class="plus">+</span> Piece by piece <span class="sep">&middot;</span> <a href="/shop">Find the next treasure</a></div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="index.html" aria-label="Made + Remade home">
+      <a class="logo" href="/" aria-label="Made + Remade home">
         <picture>
-          <source srcset="images/brand/logo-160.webp" type="image/webp">
-          <img src="images/brand/logo-160.png" alt="Made + Remade: curated vintage, restored heirlooms, piece by piece" width="72" height="72">
+          <source srcset="/images/brand/logo-160.webp" type="image/webp">
+          <img src="/images/brand/logo-160.png" alt="Made + Remade: curated vintage, restored heirlooms, piece by piece" width="72" height="72">
         </picture>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav class="main-nav" id="main-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
-          <li><a href="find-of-the-week.html">Find of the Week</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="retreat.html">Retreat</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a class="cart-link" href="cart.html">Cart <span class="cart-count" hidden>0</span></a></li>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/shop">Shop</a></li>
+          <li><a href="/find-of-the-week">Find of the Week</a></li>
+          <li><a href="/events">Events</a></li>
+          <li><a href="/retreat">Retreat</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a class="cart-link" href="/cart">Cart <span class="cart-count" hidden>0</span></a></li>
         </ul>
       </nav>
     </div>
@@ -197,8 +201,8 @@
     <section class="hero">
       <div class="container hero-grid">
         <picture class="hero-logo">
-          <source srcset="images/brand/logo-600.webp" type="image/webp">
-          <img src="images/brand/logo-600.png" alt="Made + Remade logo: curated vintage, restored heirlooms, piece by piece" width="600" height="600" fetchpriority="high">
+          <source srcset="/images/brand/logo-600.webp" type="image/webp">
+          <img src="/images/brand/logo-600.png" alt="Made + Remade logo: curated vintage, restored heirlooms, piece by piece" width="600" height="600" fetchpriority="high">
         </picture>
         <div>
           <span class="eyebrow">Madison, Wisconsin</span>
@@ -206,8 +210,8 @@
           <h1>Find the next treasure</h1>
           <p class="lead">Carefully curated vintage and restored heirlooms, chosen piece by piece. We find well-made things with a story, give them a second life, and send them home with you. Every item is one of a kind.</p>
           <div class="btn-row">
-            <a class="btn btn-gold" href="shop.html">Shop the collection</a>
-            <a class="btn btn-light-outline" href="find-of-the-week.html">See the Find of the Week</a>
+            <a class="btn btn-gold" href="/shop">Shop the collection</a>
+            <a class="btn btn-light-outline" href="/find-of-the-week">See the Find of the Week</a>
           </div>
         </div>
       </div>
@@ -221,19 +225,19 @@
         </div>
         <div class="grid grid-4">
           <!-- ETSY-TILES:START (Etsy sections, updated automatically) -->
-          <a class="tile" href="shop.html#art"><h3>Art</h3><p>12 pieces</p></a>
-          <a class="tile" href="shop.html#art-deco"><h3>Art Deco</h3><p>17 pieces</p></a>
-          <a class="tile" href="shop.html#christmas-seasonal"><h3>Christmas Seasonal</h3><p>66 pieces</p></a>
-          <a class="tile" href="shop.html#cottagecore"><h3>Cottagecore</h3><p>45 pieces</p></a>
-          <a class="tile" href="shop.html#dinnerware-and-serveware"><h3>Dinnerware and Serveware</h3><p>26 pieces</p></a>
-          <a class="tile" href="shop.html#figurines-and-trinkets"><h3>Figurines and Trinkets</h3><p>10 pieces</p></a>
-          <a class="tile" href="shop.html#mid-century-modern-mcm"><h3>Mid Century Modern MCM</h3><p>53 pieces</p></a>
-          <a class="tile" href="shop.html#vintage-pottery"><h3>Vintage Pottery</h3><p>48 pieces</p></a>
+          <a class="tile" href="/shop#art"><h3>Art</h3><p>12 pieces</p></a>
+          <a class="tile" href="/shop#art-deco"><h3>Art Deco</h3><p>17 pieces</p></a>
+          <a class="tile" href="/shop#christmas-seasonal"><h3>Christmas Seasonal</h3><p>66 pieces</p></a>
+          <a class="tile" href="/shop#cottagecore"><h3>Cottagecore</h3><p>45 pieces</p></a>
+          <a class="tile" href="/shop#dinnerware-and-serveware"><h3>Dinnerware and Serveware</h3><p>26 pieces</p></a>
+          <a class="tile" href="/shop#figurines-and-trinkets"><h3>Figurines and Trinkets</h3><p>10 pieces</p></a>
+          <a class="tile" href="/shop#mid-century-modern-mcm"><h3>Mid Century Modern MCM</h3><p>53 pieces</p></a>
+          <a class="tile" href="/shop#vintage-pottery"><h3>Vintage Pottery</h3><p>48 pieces</p></a>
           <!-- ETSY-TILES:END -->
         </div>
         <div class="grid grid-2" style="margin-top:28px">
-          <a class="tile" href="shop.html#refinished-furniture"><h3>Refinished Furniture</h3><p>Mixed finish, restored grain &amp; painted</p></a>
-          <a class="tile" href="shop.html#custom-furniture"><h3>Custom Furniture</h3><p>Built by Isthmus Woodworks</p></a>
+          <a class="tile" href="/shop#refinished-furniture"><h3>Refinished Furniture</h3><p>Mixed finish, restored grain &amp; painted</p></a>
+          <a class="tile" href="/shop#custom-furniture"><h3>Custom Furniture</h3><p>Built by Isthmus Woodworks</p></a>
         </div>
       </div>
     </section>
@@ -253,7 +257,7 @@
               <p class="desc">Vintage carousel horse cookie jar by Hearth &amp; Home Designs, marked ©1991 H&amp;HD and made in Mexico. This large figural ceramic jar captures a classic merry-go-round horse…</p>
               <div class="actions">
                 <span class="price">$65</span>
-                <button class="btn btn-small add-to-cart" data-id="etsy-4641688569" data-name="Vintage 1991 Carousel Horse Cookie Jar, Hearth &amp; Home Designs, Ceramic" data-price="65" data-image="https://i.etsystatic.com/65246331/r/il/9837ea/9050620442/il_570xN.9050620442_c78x.jpg" data-shipping="12" data-max="1">Add to cart</button>
+                <button class="btn btn-small add-to-cart" data-id="etsy-4641688569" data-name="Vintage 1991 Carousel Horse Cookie Jar, Hearth &amp; Home Designs, Ceramic" data-price="65" data-image="https://i.etsystatic.com/65246331/r/il/9837ea/9050620442/il_570xN.9050620442_c78x.jpg" data-shipping="calc" data-max="1">Add to cart</button>
               </div>
               <a class="small etsy-link" href="https://www.etsy.com/listing/4641688569/vintage-1991-carousel-horse-cookie-jar" target="_blank" rel="noopener">View on Etsy</a>
             </div>
@@ -265,7 +269,7 @@
               <p class="desc">Vintage framed Judaica needlepoint showing the Seven Species of Israel, hand-stitched in nine panels around a Hebrew inscription. The center reads ארץ זבת חלב ודבש…</p>
               <div class="actions">
                 <span class="price">$95</span>
-                <button class="btn btn-small add-to-cart" data-id="etsy-4641671676" data-name="Vintage Framed Judaica Needlepoint, Seven Species of Israel, Menorah, Hebrew Milk and Honey" data-price="95" data-image="https://i.etsystatic.com/65246331/r/il/00bab5/9050609616/il_570xN.9050609616_hzx7.jpg" data-shipping="12" data-max="1">Add to cart</button>
+                <button class="btn btn-small add-to-cart" data-id="etsy-4641671676" data-name="Vintage Framed Judaica Needlepoint, Seven Species of Israel, Menorah, Hebrew Milk and Honey" data-price="95" data-image="https://i.etsystatic.com/65246331/r/il/00bab5/9050609616/il_570xN.9050609616_hzx7.jpg" data-shipping="calc" data-max="1">Add to cart</button>
               </div>
               <a class="small etsy-link" href="https://www.etsy.com/listing/4641671676/vintage-framed-judaica-needlepoint-seven" target="_blank" rel="noopener">View on Etsy</a>
             </div>
@@ -277,7 +281,7 @@
               <p class="desc">This WM A Rogers serving set includes one round serving tray and attached bowl, both featuring traditional floral scrollwork. This is a used set showing heavy tarnish on…</p>
               <div class="actions">
                 <span class="price">$32</span>
-                <button class="btn btn-small add-to-cart" data-id="etsy-4639770832" data-name="Vintage WM A Rogers Silver Plated Serving Tray and Bowl Set Floral Scrollwork Round" data-price="32" data-image="https://i.etsystatic.com/65246331/r/il/0a2fc6/9036748358/il_570xN.9036748358_glpi.jpg" data-shipping="12" data-max="1">Add to cart</button>
+                <button class="btn btn-small add-to-cart" data-id="etsy-4639770832" data-name="Vintage WM A Rogers Silver Plated Serving Tray and Bowl Set Floral Scrollwork Round" data-price="32" data-image="https://i.etsystatic.com/65246331/r/il/0a2fc6/9036748358/il_570xN.9036748358_glpi.jpg" data-shipping="calc" data-max="1">Add to cart</button>
               </div>
               <a class="small etsy-link" href="https://www.etsy.com/listing/4639770832/vintage-wm-a-rogers-silver-plated" target="_blank" rel="noopener">View on Etsy</a>
             </div>
@@ -289,7 +293,7 @@
               <p class="desc">This handmade crochet wreath is a festive door decoration for the Christmas season. It is a used item that includes a small loop for easy hanging. The yarn shows minor…</p>
               <div class="actions">
                 <span class="price">$12</span>
-                <button class="btn btn-small add-to-cart" data-id="etsy-4639771563" data-name="Crochet Christmas Wreath Handmade Yarn Door Decoration Artificial Holiday Decor" data-price="12" data-image="https://i.etsystatic.com/65246331/r/il/82dfae/9036699580/il_570xN.9036699580_c4fu.jpg" data-shipping="12" data-max="1">Add to cart</button>
+                <button class="btn btn-small add-to-cart" data-id="etsy-4639771563" data-name="Crochet Christmas Wreath Handmade Yarn Door Decoration Artificial Holiday Decor" data-price="12" data-image="https://i.etsystatic.com/65246331/r/il/82dfae/9036699580/il_570xN.9036699580_c4fu.jpg" data-shipping="calc" data-max="1">Add to cart</button>
               </div>
               <a class="small etsy-link" href="https://www.etsy.com/listing/4639771563/crochet-christmas-wreath-handmade-yarn" target="_blank" rel="noopener">View on Etsy</a>
             </div>
@@ -301,7 +305,7 @@
               <p class="desc">Soft pink Depression glass in Federal Glass Company&#39;s Normandie pattern, often called Bouquet and Lattice. Flower clusters alternate with scrolled lattice panels around…</p>
               <div class="actions">
                 <span class="price">$18</span>
-                <button class="btn btn-small add-to-cart" data-id="etsy-4639687541" data-name="Pink Depression Glass Cup and Saucer, Federal Normandie Bouquet and Lattice, 1930s" data-price="18" data-image="https://i.etsystatic.com/65246331/r/il/0c3b29/9083923227/il_570xN.9083923227_54un.jpg" data-shipping="12" data-max="4">Add to cart</button>
+                <button class="btn btn-small add-to-cart" data-id="etsy-4639687541" data-name="Pink Depression Glass Cup and Saucer, Federal Normandie Bouquet and Lattice, 1930s" data-price="18" data-image="https://i.etsystatic.com/65246331/r/il/0c3b29/9083923227/il_570xN.9083923227_54un.jpg" data-shipping="calc" data-max="4">Add to cart</button>
               </div>
               <a class="small etsy-link" href="https://www.etsy.com/listing/4639687541/pink-depression-glass-cup-and-saucer" target="_blank" rel="noopener">View on Etsy</a>
             </div>
@@ -313,28 +317,31 @@
               <p class="desc">This hand blown art glass pitcher features a classic round body and a curved handle. It is a used piece that shows minor surface scuffs and light scratches on the body.…</p>
               <div class="actions">
                 <span class="price">$21</span>
-                <button class="btn btn-small add-to-cart" data-id="etsy-4639616136" data-name="Amber Glass Pitcher Hand Blown Art Glass Jug" data-price="21" data-image="https://i.etsystatic.com/65246331/r/il/388215/9035675554/il_570xN.9035675554_2jbv.jpg" data-shipping="12" data-max="1">Add to cart</button>
+                <button class="btn btn-small add-to-cart" data-id="etsy-4639616136" data-name="Amber Glass Pitcher Hand Blown Art Glass Jug" data-price="21" data-image="https://i.etsystatic.com/65246331/r/il/388215/9035675554/il_570xN.9035675554_2jbv.jpg" data-shipping="calc" data-max="1">Add to cart</button>
               </div>
               <a class="small etsy-link" href="https://www.etsy.com/listing/4639616136/amber-glass-pitcher-hand-blown-art-glass" target="_blank" rel="noopener">View on Etsy</a>
             </div>
           </article>
           <!-- ETSY-NEW:END -->
         </div>
-        <p class="center" style="margin-top:32px"><a class="btn btn-outline" href="shop.html">Shop everything</a></p>
+        <p class="center" style="margin-top:32px"><a class="btn btn-outline" href="/shop">Shop everything</a></p>
       </div>
     </section>
+
+    <!-- ETSY-REVIEWS:START (Etsy shop rating and reviews, updated automatically) -->
+    <!-- ETSY-REVIEWS:END -->
 
     <section class="section">
       <div class="container fotw">
         <picture>
-          <source srcset="images/web/swans.webp" type="image/webp">
-          <img class="fotw-img" src="images/web/swans.jpg" alt="Clear pressed glass swan planter with a fanned tail" loading="lazy" width="900" height="1200">
+          <source srcset="/images/web/swans.webp" type="image/webp">
+          <img class="fotw-img" src="/images/web/swans.jpg" alt="Clear pressed glass swan planter with a fanned tail" loading="lazy" width="900" height="1200">
         </picture>
         <div>
           <span class="stamp">Find of the Week</span>
           <h2>The Clear Glass Swan</h2>
           <p class="lead">Light catches every ribbed feather on this pressed-glass swan. Fill it with a trailing pothos and put it in a sunny window.</p>
-          <div class="btn-row"><a class="btn" href="find-of-the-week.html">Read the story</a></div>
+          <div class="btn-row"><a class="btn" href="/find-of-the-week">Read the story</a></div>
         </div>
       </div>
     </section>
@@ -345,14 +352,14 @@
           <span class="eyebrow">Stay with us</span>
           <h2>The Made + Remade Retreat</h2>
           <p>A vacation rental furnished with our own refinished and vintage pieces. Come for a weekend and fall in love with the furniture.</p>
-          <a class="btn btn-light" href="retreat.html">Plan your stay</a>
+          <a class="btn btn-light" href="/retreat">Plan your stay</a>
         </div>
         <div>
           <span class="eyebrow">Come find us</span>
           <h2>Pop-ups, markets &amp; shows</h2>
           <p>Meet the pieces in person at our pop-ups and Wisconsin vintage markets.</p>
           <p><strong>Next up:</strong> re:Craft and Relic Winter Market, Feb. 6–7, 2027, Milwaukee County Sports Complex, Franklin, WI.</p>
-          <a class="btn btn-light" href="events.html">See upcoming events</a>
+          <a class="btn btn-light" href="/events">See upcoming events</a>
         </div>
       </div>
     </section>
@@ -375,7 +382,11 @@
           </details>
           <details>
             <summary>Do you ship?</summary>
-            <p>Yes. Small decor items ship within the United States and to Canada. Furniture is local pickup or Madison-area delivery.</p>
+            <p>Yes, within the United States. Shipping is free on orders of $35 or more. Under $35, shipping is calculated at checkout from the package weight and your ZIP code; orders ship from Madison, Wisconsin (53705). Furniture is local pickup or Madison-area delivery.</p>
+          </details>
+          <details>
+            <summary>Can I return an item?</summary>
+            <p>Yes. Returns are accepted within 7 days of delivery. Contact us within that time and we will help you send the item back by mail.</p>
           </details>
           <details>
             <summary>Do you build custom furniture?</summary>
@@ -394,7 +405,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img class="footer-logo" src="images/brand/logo-160.png" alt="Made + Remade" width="96" height="96" loading="lazy">
+          <img class="footer-logo" src="/images/brand/logo-160.png" alt="Made + Remade" width="96" height="96" loading="lazy">
           <p class="footer-tag">Curated vintage. Restored heirlooms. Piece by piece.</p>
           <p>Carefully curated vintage decor, restored heirloom furniture and custom pieces from Madison, Wisconsin.</p>
           <address style="font-style:normal">50 S Eau Claire Ave<br>Madison, Wisconsin<br><a href="mailto:info@madeandremade.com">info@madeandremade.com</a></address>
@@ -402,25 +413,25 @@
         <div>
           <h2>Shop</h2>
           <ul>
-            <li><a href="shop.html">All items</a></li>
-            <li><a href="shop.html#vintage-pottery">Vintage Pottery</a></li>
-            <li><a href="shop.html#christmas-seasonal">Christmas</a></li>
-            <li><a href="shop.html#mid-century-modern-mcm">Mid Century Modern</a></li>
-            <li><a href="shop.html#cottagecore">Cottagecore</a></li>
-            <li><a href="shop.html#bedding-and-blankets">Bedding &amp; Linens</a></li>
-            <li><a href="shop.html#refinished-furniture">Refinished Furniture</a></li>
-            <li><a href="shop.html#custom-furniture">Custom Furniture</a></li>
-            <li><a href="find-of-the-week.html">Find of the Week</a></li>
-            <li><a href="cart.html">Cart</a></li>
+            <li><a href="/shop">All items</a></li>
+            <li><a href="/shop#vintage-pottery">Vintage Pottery</a></li>
+            <li><a href="/shop#christmas-seasonal">Christmas</a></li>
+            <li><a href="/shop#mid-century-modern-mcm">Mid Century Modern</a></li>
+            <li><a href="/shop#cottagecore">Cottagecore</a></li>
+            <li><a href="/shop#bedding-and-blankets">Bedding &amp; Linens</a></li>
+            <li><a href="/shop#refinished-furniture">Refinished Furniture</a></li>
+            <li><a href="/shop#custom-furniture">Custom Furniture</a></li>
+            <li><a href="/find-of-the-week">Find of the Week</a></li>
+            <li><a href="/cart">Cart</a></li>
           </ul>
         </div>
         <div>
           <h2>Explore</h2>
           <ul>
-            <li><a href="events.html">Events &amp; Pop-Ups</a></li>
-            <li><a href="retreat.html">Made + Remade Retreat</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="/events">Events &amp; Pop-Ups</a></li>
+            <li><a href="/retreat">Made + Remade Retreat</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact Us</a></li>
           </ul>
         </div>
         <div>
@@ -442,7 +453,7 @@
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js" defer></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

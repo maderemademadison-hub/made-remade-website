@@ -42,7 +42,7 @@
     var max = parseInt(b.dataset.max || '1', 10);
     var existing = items.filter(function (i) { return i.id === b.dataset.id; })[0];
     if (existing) {
-      if (existing.qty >= max) { toast('This one-of-a-kind piece is already in your cart. <a href="cart.html">View cart</a>'); return; }
+      if (existing.qty >= max) { toast('This one-of-a-kind piece is already in your cart. <a href="/cart">View cart</a>'); return; }
       existing.qty++;
     } else {
       items.push({
@@ -56,13 +56,13 @@
       });
     }
     save(items);
-    toast('Added <strong>' + esc(b.dataset.name) + '</strong>. <a href="cart.html">View cart &rarr;</a>');
+    toast('Added <strong>' + esc(b.dataset.name) + '</strong>. <a href="/cart">View cart &rarr;</a>');
   }
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.add-to-cart');
     if (b && !b.classList.contains('is-added')) { e.preventDefault(); addFromButton(b); }
-    else if (b) { e.preventDefault(); window.location.href = 'cart.html'; }
+    else if (b) { e.preventDefault(); window.location.href = '/cart'; }
   });
 
   /* ---------- nav ---------- */
@@ -124,13 +124,53 @@
   /* ---------- cart page ---------- */
   function pickupOnly(items) { return items.some(function (i) { return i.shipping === 'pickup'; }); }
 
+  // Shipping: free at or over C.freeShippingOver; under it, a live quote by weight and ZIP
+  // from /api/shipping-quote (functions/api/shipping-quote.js).
+  var quote = { key: '', status: 'idle', amount: null, service: '' };
+  function cartKey(items, zip) { return zip + '|' + items.map(function (i) { return i.id + 'x' + i.qty; }).join(','); }
+  function subtotal(items) { return items.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
+  function freeShip(items) { return C.freeShippingOver != null && subtotal(items) >= C.freeShippingOver; }
+
   function totals(items, method) {
-    var sub = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
-    var ship = 0;
-    if (method === 'ship') ship = items.reduce(function (s, i) { return s + (parseFloat(i.shipping) || 0) * i.qty; }, 0);
+    var sub = subtotal(items);
+    var ship = 0, pending = false;
+    if (method === 'ship' && !freeShip(items)) {
+      var zip = (($('#k-zip') || {}).value || '').trim().slice(0, 5);
+      if (quote.status === 'ok' && quote.key === cartKey(items, zip)) ship = quote.amount;
+      else pending = true;
+    }
     if (method === 'delivery') ship = C.localDeliveryFee || 0;
     var tax = sub * (C.taxRate || 0);
-    return { sub: sub, ship: ship, tax: tax, total: sub + ship + tax };
+    return { sub: sub, ship: ship, tax: tax, total: sub + ship + tax, shipPending: pending };
+  }
+
+  function getQuote(items, zip) {
+    var key = cartKey(items, zip);
+    if (quote.key === key && (quote.status === 'ok' || quote.status === 'loading')) return quote.promise;
+    quote = { key: key, status: 'loading', amount: null, service: '' };
+    var q = quote;
+    q.promise = fetch('/api/shipping-quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        zip: zip,
+        street: ($('#k-addr') || {}).value || '', city: ($('#k-city') || {}).value || '', state: ($('#k-state') || {}).value || '',
+        items: items.map(function (i) { return { id: i.id, qty: i.qty }; })
+      })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (d) {
+      if (typeof d.amount !== 'number') throw new Error('no rate');
+      q.status = 'ok'; q.amount = d.amount; q.service = d.service || '';
+    }).catch(function () { q.status = 'error'; }).then(function () { if (quote === q) renderCart(); });
+    return q.promise;
+  }
+
+  function maybeQuote() {
+    var items = load();
+    var sel = $('#fulfillment');
+    var zipEl = $('#k-zip');
+    if (!sel || !zipEl || sel.value !== 'ship' || !items.length || freeShip(items)) return;
+    var zip = zipEl.value.trim().slice(0, 5);
+    if (/^\d{5}$/.test(zip)) getQuote(items, zip);
   }
 
   function renderCart() {
@@ -141,7 +181,7 @@
     var checkout = $('#checkout');
 
     if (!items.length) {
-      root.innerHTML = '<div class="empty"><h2>Your cart is empty</h2><p class="muted">Every piece is one of a kind — when it is gone, it is gone.</p><p><a class="btn" href="shop.html">Browse the shop</a></p></div>';
+      root.innerHTML = '<div class="empty"><h2>Your cart is empty</h2><p class="muted">Every piece is one of a kind — when it is gone, it is gone.</p><p><a class="btn" href="/shop">Browse the shop</a></p></div>';
       return;
     }
 
@@ -150,7 +190,7 @@
       var qty = i.max > 1
         ? '<span class="qty"><button type="button" data-act="dec" data-id="' + esc(i.id) + '" aria-label="Decrease quantity">−</button><span>' + i.qty + '</span><button type="button" data-act="inc" data-id="' + esc(i.id) + '" aria-label="Increase quantity">+</button></span>'
         : '<span class="small muted">One of a kind</span>';
-      var shipNote = i.shipping === 'pickup' ? 'Local pickup / delivery only' : (parseFloat(i.shipping) ? 'Ships for ' + money(parseFloat(i.shipping)) : 'Free shipping');
+      var shipNote = i.shipping === 'pickup' ? 'Local pickup / delivery only' : 'Ships within the U.S.';
       return '<div class="cart-item"><div>' + img + '</div><div><h3>' + esc(i.name) + '</h3><div class="small muted">' + shipNote + '</div><div style="margin-top:8px">' + qty + '<button type="button" class="link-btn" data-act="rm" data-id="' + esc(i.id) + '">Remove</button></div></div><div class="price">' + money(i.price * i.qty) + '</div></div>';
     }).join('');
 
@@ -165,8 +205,23 @@
     $$('#address-fields input').forEach(function (inp) { inp.required = shipSel.value !== 'pickup' && inp.dataset.req === '1'; });
 
     var t = totals(items, shipSel.value);
+    var shipText = shipSel.value === 'pickup' ? 'Free' : money(t.ship);
+    var note = $('#ship-note');
+    if (shipSel.value === 'ship') {
+      var left = (C.freeShippingOver || 0) - t.sub;
+      if (freeShip(items)) { shipText = 'Free'; note.textContent = 'Free U.S. shipping on orders of ' + money(C.freeShippingOver) + ' or more.'; }
+      else {
+        note.textContent = 'Shipping is calculated by weight and ZIP code, from Madison, WI. Add ' + money(left) + ' more for free shipping.';
+        if (t.shipPending) {
+          var zipOk = /^\d{5}/.test(($('#k-zip').value || '').trim());
+          shipText = !zipOk ? 'Enter your ZIP' : quote.status === 'loading' ? 'Calculating…' : quote.status === 'error' ? 'We’ll email it' : 'Enter your ZIP';
+          if (zipOk && quote.status === 'error') note.textContent = 'We couldn’t calculate shipping right now. Place your order and we’ll email you the shipping cost before you pay.';
+        } else if (quote.service) shipText = money(t.ship) + ' (' + quote.service + ')';
+      }
+      note.hidden = false;
+    } else if (note) note.hidden = true;
     $('#t-sub').textContent = money(t.sub);
-    $('#t-ship').textContent = shipSel.value === 'pickup' ? 'Free' : money(t.ship);
+    $('#t-ship').textContent = shipText;
     $('#t-tax').textContent = money(t.tax);
     $('#t-total').textContent = money(t.total);
     $('#tax-label').textContent = 'Sales tax (' + ((C.taxRate || 0) * 100).toFixed(1) + '%)';
@@ -178,7 +233,7 @@
     if (!window.fetch) return;
     var items = load();
     if (!items.some(function (i) { return i.id.indexOf('etsy-') === 0; })) return;
-    fetch('data/etsy-listings.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    fetch('/data/etsy-listings.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       if (!data || !data.items) return;
       var live = {};
       data.items.forEach(function (i) { live[i.id] = true; });
@@ -206,8 +261,10 @@
       if (b.dataset.act === 'rm' || it.qty < 1) items = items.filter(function (i) { return i !== it; });
       save(items);
       renderCart();
+      maybeQuote();
     });
-    $('#fulfillment').addEventListener('change', renderCart);
+    $('#fulfillment').addEventListener('change', function () { renderCart(); maybeQuote(); });
+    $('#k-zip').addEventListener('input', function () { renderCart(); maybeQuote(); });
     $('#fulfillment option[value=pickup]').textContent = 'Local pickup — free (' + (C.pickupLocation || 'Madison, WI') + ')';
     $$('.zelle-recipient').forEach(function (el) { el.textContent = C.zelleRecipient || C.zelleName; });
     $$('.venmo-handle').forEach(function (el) { el.textContent = '@' + C.venmoHandle; });
@@ -218,6 +275,19 @@
       if (form._gotcha && form._gotcha.value) return;
       var items = load();
       if (!items.length) return;
+      var fulfill = form.fulfillment.value;
+      var zip = form.zip.value.trim().slice(0, 5);
+      if (fulfill === 'ship' && !freeShip(items) && /^\d{5}$/.test(zip) && !(quote.key === cartKey(items, zip) && quote.status === 'error')) {
+        var btn0 = $('button[type=submit]', form);
+        btn0.disabled = true;
+        return getQuote(items, zip).then(function () { btn0.disabled = false; placeOrder(form, load()); });
+      }
+      placeOrder(form, items);
+    });
+  }
+
+  function placeOrder(form, items) {
+    {
       var method = form.payment.value;
       var fulfill = form.fulfillment.value;
       var t = totals(items, fulfill);
@@ -233,7 +303,7 @@
         payment: method,
         items: lines,
         subtotal: money(t.sub),
-        shipping: money(t.ship),
+        shipping: t.shipPending ? 'To be calculated (we will email it)' : (fulfill === 'ship' && t.ship === 0 ? 'Free' : money(t.ship)) + (fulfill === 'ship' && quote.service && !t.shipPending && t.ship ? ' ' + quote.service : ''),
         tax: money(t.tax),
         total: money(t.total),
         notes: form.notes.value
@@ -242,7 +312,7 @@
       btn.disabled = true;
 
       var done = function (how) {
-        showPayment(order, t.total, how);
+        showPayment(order, t.total, how, t.shipPending);
         save([]);
       };
       if (C.formEndpoint) {
@@ -252,17 +322,18 @@
       } else {
         done('mailto-needed');
       }
-    });
+    }
   }
 
-  function showPayment(order, total, how) {
+  function showPayment(order, total, how, shipPending) {
     var box = $('#cart-root');
     var amt = total.toFixed(2);
     var note = 'Made + Remade order ' + order.order;
     var mailBody = Object.keys(order).map(function (k) { return k + ': ' + order[k]; }).join('\n');
     var mailHref = 'mailto:' + C.orderEmail + '?subject=' + encodeURIComponent('Order ' + order.order) + '&body=' + encodeURIComponent(mailBody);
     var html = '<div class="pay-instructions narrow"><span class="eyebrow">Order ' + esc(order.order) + '</span><h2>Thank you, ' + esc(order.name.split(' ')[0]) + '!</h2><p class="script" style="color:var(--gold-dark)">Thank you for giving it a second life.</p>';
-    html += '<p>Your total is <strong>' + money(total) + '</strong>. Your pieces are held for you for 24 hours while we wait for payment.</p>';
+    if (shipPending) html += '<p><strong>Please wait to pay:</strong> we’ll email you the shipping cost within one business day. Your total so far is <strong>' + money(total) + '</strong> plus shipping, and your pieces are held for you until then.</p>';
+    else html += '<p>Your total is <strong>' + money(total) + '</strong>. Your pieces are held for you for 24 hours while we wait for payment.</p>';
 
     if (order.payment === 'venmo') {
       var vurl = 'https://venmo.com/' + encodeURIComponent(C.venmoHandle) + '?txn=pay&amount=' + amt + '&note=' + encodeURIComponent(note);
