@@ -99,8 +99,8 @@ The site already includes:
 
 When the site goes live:
 
-- Submit `https://madeandremade.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Bing powers ChatGPT search and Copilot.
-- Google Merchant Center: add `https://madeandremade.com/feeds/google-products.xml` as a scheduled feed (daily). Under Shipping and returns, add a U.S. shipping service with carrier-calculated USPS rates from 53705, free over $35, and a 7-day return policy.
+- Submit `https://maderemademadison.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Bing powers ChatGPT search and Copilot.
+- Google Merchant Center: add `https://maderemademadison.com/feeds/google-products.xml` as a scheduled feed (daily). Under Shipping and returns, add a U.S. shipping service with carrier-calculated USPS rates from 53705, free over $35, and a 7-day return policy.
 - Pinterest: claim the website, then Catalogs → add the same feed URL. Item pages carry Rich Pin price tags automatically.
 - Claim your Google Business Profile with the same name, address and email as the site.
 - Keep the business name, address and links identical everywhere: Etsy, Instagram, Facebook and Google.
@@ -112,7 +112,7 @@ When the site goes live:
 - [ ] **Find of the Week**: still features the sample swan, owls and bunny. Pick a real Etsy piece.
 - [x] **Social links**: Instagram, Facebook, TikTok, Pinterest and Etsy are set. To change one, edit `social` in `js/config.js` and the matching links in each page's footer and `llms.txt`.
 - [x] **Payments**: Venmo and Zelle (with QR codes in `images/pay/`) and the Square card link are set in `js/config.js`. The Square link must let shoppers enter their own amount.
-- [ ] **Domain**: the site assumes `https://madeandremade.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
+- [ ] **Domain**: the site assumes `https://maderemademadison.com`. If yours is different, search and replace it everywhere, including `sitemap.xml`, `robots.txt` and `llms.txt`.
 - [ ] **Retreat details**: location, sleeps, amenities and booking links. These are marked with `EDIT` comments.
 - [ ] **About story**: marked with an `EDIT` comment.
 - [x] **Events**: the re:Craft and Relic Winter Market (Feb 6–7, 2027) is listed.

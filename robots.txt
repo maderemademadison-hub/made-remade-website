@@ -66,4 +66,4 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://madeandremade.com/sitemap.xml
+Sitemap: https://maderemademadison.com/sitemap.xml

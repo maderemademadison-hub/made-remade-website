@@ -7,7 +7,7 @@ window.MR_CONFIG = {
   businessName: 'Made + Remade LLC',
 
   // Where order and contact-form notifications go.
-  orderEmail: 'info@madeandremade.com',
+  orderEmail: 'info@maderemademadison.com',
 
   // Optional but recommended: a free Formspree form endpoint
   // (https://formspree.io) so orders and messages arrive by email
