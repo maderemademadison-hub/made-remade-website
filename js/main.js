@@ -311,6 +311,23 @@
       var btn = $('button[type=submit]', form);
       btn.disabled = true;
 
+      // Shipping orders also go to the Shippo dashboard, ready for a label once payment arrives.
+      if (fulfill === 'ship' && window.fetch) {
+        try {
+          fetch('/api/shippo-order', {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              order: orderId, name: form.elements.fullname.value, email: form.email.value, phone: form.phone.value,
+              street: form.address.value, city: form.city.value, state: form.state.value, zip: form.zip.value,
+              payment: method, shipping: t.shipPending ? 0 : t.ship, shippingService: t.shipPending ? 'To be calculated' : (t.ship ? quote.service : 'Free shipping'),
+              tax: t.tax, items: items.map(function (i) { return { id: i.id, qty: i.qty, name: i.name, price: i.price }; })
+            })
+          }).catch(function () {});
+        } catch (err) {}
+      }
+
       var done = function (how) {
         showPayment(order, t.total, how, t.shipPending);
         save([]);

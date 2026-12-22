@@ -10,50 +10,21 @@
  *
  * Needs the SHIPPO_API_TOKEN variable (Cloudflare Pages > Settings > Variables and secrets, encrypted).
  */
-const json = (body, status = 200) => new Response(JSON.stringify(body), {
-  status,
-  headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }
-});
-
-async function asset(env, request, path) {
-  const url = new URL(path, request.url);
-  const res = env.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url);
-  if (!res.ok) throw new Error(`${path}: ${res.status}`);
-  return res.json();
-}
+import { json, loadCart, packageFor } from '../../lib/shipping.js';
 
 export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
   const zip = String(body.zip || '').trim().slice(0, 5);
   if (!/^\d{5}$/.test(zip)) return json({ error: 'Enter a 5-digit U.S. ZIP code.' }, 400);
-  const wanted = (Array.isArray(body.items) ? body.items : []).slice(0, 50)
-    .map(i => ({ id: String(i.id || ''), qty: Math.max(1, Math.min(20, parseInt(i.qty, 10) || 1)) }));
-  if (!wanted.length) return json({ error: 'The cart is empty.' }, 400);
-
-  const [settings, listings] = await Promise.all([
-    asset(env, request, '/data/etsy-sync-settings.json'),
-    asset(env, request, '/data/etsy-listings.json').catch(() => ({ items: [] }))
-  ]);
-  const ship = settings.shipping || {};
-  const byId = new Map((listings.items || []).map(i => [i.id, i]));
-  const lines = wanted.map(w => ({ ...w, item: byId.get(w.id) }));
+  const { ship, lines } = await loadCart(env, request, body.items);
+  if (!lines.length) return json({ error: 'The cart is empty.' }, 400);
   if (lines.some(l => l.item && l.item.shipping === 'pickup')) return json({ error: 'A piece in your cart is local pickup only.' }, 400);
 
   const subtotal = lines.reduce((s, l) => s + (l.item ? l.item.price * l.qty : 0), 0);
   if (ship.freeOver != null && subtotal >= ship.freeOver) return json({ amount: 0, service: 'Free shipping', free: true });
 
-  // Package: item weights plus packing materials. The box fits the largest piece with 1" of padding
-  // on each side; more pieces stack on top. Pieces with no size on Etsy count as the default box.
-  const defWeight = ship.defaultItemWeightOz || 32;
-  const weightOz = lines.reduce((s, l) => s + (l.item?.weightOz || defWeight) * l.qty, 0) + (ship.packagingWeightOz || 8);
-  const defBox = [...(ship.defaultBoxInches || [12, 10, 6])].sort((a, b) => b - a);
-  let box = null;
-  for (const l of lines) {
-    const d = l.item?.dims ? [...l.item.dims].sort((a, b) => b - a).map(x => x + 2) : defBox;
-    for (let n = 0; n < l.qty; n++) box = box ? [Math.max(box[0], d[0]), Math.max(box[1], d[1]), box[2] + d[2] - (l.item?.dims ? 2 : 0)] : [...d];
-  }
-  box = box.map(x => Math.ceil(x));
+  const { weightOz, box } = packageFor(lines, ship);
 
   if (!env.SHIPPO_API_TOKEN) return json({ error: 'Shipping quotes are not set up yet.' }, 503);
 
