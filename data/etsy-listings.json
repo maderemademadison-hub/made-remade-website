@@ -4306,21 +4306,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4619062667",
-      "listingId": 4619062667,
-      "title": "Vintage Christmas Wreath, Retro Sign, Teddy Bear, Gold Accents 22-Inch Artificial Pine",
-      "price": 62,
-      "path": "/item/4619062667-vintage-christmas-wreath-retro-sign-teddy-bear-gold",
-      "etsyUrl": "https://www.etsy.com/listing/4619062667/vintage-christmas-wreath-retro-sign",
-      "weightOz": 76,
-      "dims": [
-        22,
-        22,
-        6
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4620744569",
       "listingId": 4620744569,
       "title": "1960s Vintage Mid Century Modern Embossed (repoussé) Brass Wall Plate",
@@ -4407,6 +4392,21 @@
         15,
         15,
         12
+      ],
+      "shipping": "calc"
+    },
+    {
+      "id": "etsy-4528901492",
+      "listingId": 4528901492,
+      "title": "Societe Ceramique Maastricht Netherlands Liberation 1944 | Vintage Plate | Commemorative Plate | Red White Blue Decor",
+      "price": 45,
+      "path": "/item/4528901492-societe-ceramique-maastricht-netherlands-liberation-1944-vintage-plate",
+      "etsyUrl": "https://www.etsy.com/listing/4528901492/societe-ceramique-maastricht-netherlands",
+      "weightOz": 32,
+      "dims": [
+        12,
+        12,
+        2
       ],
       "shipping": "calc"
     },
@@ -5187,21 +5187,6 @@
         6,
         6,
         6
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4528901492",
-      "listingId": 4528901492,
-      "title": "Societe Ceramique Maastricht Netherlands Liberation 1944 | Vintage Plate | Commemorative Plate | Red White Blue Decor",
-      "price": 45,
-      "path": "/item/4528901492-societe-ceramique-maastricht-netherlands-liberation-1944-vintage-plate",
-      "etsyUrl": "https://www.etsy.com/listing/4528901492/societe-ceramique-maastricht-netherlands",
-      "weightOz": 32,
-      "dims": [
-        12,
-        12,
-        2
       ],
       "shipping": "calc"
     }
