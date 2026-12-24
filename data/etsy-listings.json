@@ -1501,21 +1501,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4561275340",
-      "listingId": 4561275340,
-      "title": "Vintage Sailboat Brand Miniature Amber Glass Oil Lamp",
-      "price": 18,
-      "path": "/item/4561275340-vintage-sailboat-brand-miniature-amber-glass-oil-lamp",
-      "etsyUrl": "https://www.etsy.com/listing/4561275340/vintage-sailboat-brand-miniature-amber",
-      "weightOz": 32,
-      "dims": [
-        12,
-        12,
-        8
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4561719417",
       "listingId": 4561719417,
       "title": "Anchor Hocking Cameo Ballerina Green Depression Glass Double Handled Cake Plate",
@@ -3001,6 +2986,21 @@
       "shipping": "calc"
     },
     {
+      "id": "etsy-4516113169",
+      "listingId": 4516113169,
+      "title": "Vintage McCoy Brown Banded Canister Set Cream Pottery Kitchen Storage",
+      "price": 180,
+      "path": "/item/4516113169-vintage-mccoy-brown-banded-canister-set-cream-pottery",
+      "etsyUrl": "https://www.etsy.com/listing/4516113169/vintage-mccoy-brown-banded-canister-set",
+      "weightOz": 168,
+      "dims": [
+        20,
+        20,
+        14
+      ],
+      "shipping": "calc"
+    },
+    {
       "id": "etsy-4539892610",
       "listingId": 4539892610,
       "title": "Pink Blue Cottagecore Placemats",
@@ -3852,21 +3852,6 @@
         12.3,
         12,
         8.5
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4516113169",
-      "listingId": 4516113169,
-      "title": "Vintage McCoy Brown Banded Canister Set Cream Pottery Kitchen Storage",
-      "price": 180,
-      "path": "/item/4516113169-vintage-mccoy-brown-banded-canister-set-cream-pottery",
-      "etsyUrl": "https://www.etsy.com/listing/4516113169/vintage-mccoy-brown-banded-canister-set",
-      "weightOz": 168,
-      "dims": [
-        20,
-        20,
-        14
       ],
       "shipping": "calc"
     },
