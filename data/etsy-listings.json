@@ -556,21 +556,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4633091593",
-      "listingId": 4633091593,
-      "title": "Carlton Glass Cookie Jar Clear 10.5\" Tall Twist Off Lid Storage Canister",
-      "price": 26,
-      "path": "/item/4633091593-carlton-glass-cookie-jar-clear-10-5-tall",
-      "etsyUrl": "https://www.etsy.com/listing/4633091593/carlton-glass-cookie-jar-clear-105-tall",
-      "weightOz": 60,
-      "dims": [
-        12,
-        12,
-        10
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4633095928",
       "listingId": 4633095928,
       "title": "Lefton Holly Berry 6064 Covered Dish Christmas Ceramic Porcelain Vintage 1950s",
@@ -1497,6 +1482,21 @@
         12,
         8,
         8
+      ],
+      "shipping": "calc"
+    },
+    {
+      "id": "etsy-4624350157",
+      "listingId": 4624350157,
+      "title": "Vintage Double Candle Wall Sconce, Gold Metal Leaf & Flower Backplate, Turned Wood Cups, Blue Glass Hurricane Shades",
+      "price": 38,
+      "path": "/item/4624350157-vintage-double-candle-wall-sconce-gold-metal-leaf",
+      "etsyUrl": "https://www.etsy.com/listing/4624350157/vintage-double-candle-wall-sconce-gold",
+      "weightOz": 44,
+      "dims": [
+        12.5,
+        12,
+        8.5
       ],
       "shipping": "calc"
     },
@@ -4992,21 +4992,6 @@
         8,
         6,
         6
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4624350157",
-      "listingId": 4624350157,
-      "title": "Vintage Double Candle Wall Sconce, Gold Metal Leaf & Flower Backplate, Turned Wood Cups, Blue Glass Hurricane Shades",
-      "price": 38,
-      "path": "/item/4624350157-vintage-double-candle-wall-sconce-gold-metal-leaf",
-      "etsyUrl": "https://www.etsy.com/listing/4624350157/vintage-double-candle-wall-sconce-gold",
-      "weightOz": 44,
-      "dims": [
-        12.5,
-        12,
-        8.5
       ],
       "shipping": "calc"
     },
