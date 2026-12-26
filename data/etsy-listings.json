@@ -1501,21 +1501,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4562265531",
-      "listingId": 4562265531,
-      "title": "Vintage Lladró Horse Head Sculpture Salvador Furió Model #2010",
-      "price": 250,
-      "path": "/item/4562265531-vintage-lladr-horse-head-sculpture-salvador-furi-model",
-      "etsyUrl": "https://www.etsy.com/listing/4562265531/vintage-lladro-horse-head-sculpture",
-      "weightOz": 60,
-      "dims": [
-        12,
-        12,
-        12
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4562730952",
       "listingId": 4562730952,
       "title": "Vintage Avon Goose Planter Weiss Brazil",
@@ -3001,6 +2986,21 @@
       "shipping": "calc"
     },
     {
+      "id": "etsy-4522013212",
+      "listingId": 4522013212,
+      "title": "Pair of Delicate Gilded Ceramic Flamingoes | Pink Gold Figurine | Art Deco Birds",
+      "price": 61,
+      "path": "/item/4522013212-pair-of-delicate-gilded-ceramic-flamingoes-pink-gold",
+      "etsyUrl": "https://www.etsy.com/listing/4522013212/pair-of-delicate-gilded-ceramic",
+      "weightOz": 24,
+      "dims": [
+        20,
+        10,
+        6
+      ],
+      "shipping": "calc"
+    },
+    {
       "id": "etsy-4539892610",
       "listingId": 4539892610,
       "title": "Pink Blue Cottagecore Placemats",
@@ -4211,21 +4211,6 @@
       "dims": [
         24,
         24,
-        6
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4522013212",
-      "listingId": 4522013212,
-      "title": "Pair of Delicate Gilded Ceramic Flamingoes | Pink Gold Figurine | Art Deco Birds",
-      "price": 61,
-      "path": "/item/4522013212-pair-of-delicate-gilded-ceramic-flamingoes-pink-gold",
-      "etsyUrl": "https://www.etsy.com/listing/4522013212/pair-of-delicate-gilded-ceramic",
-      "weightOz": 24,
-      "dims": [
-        20,
-        10,
         6
       ],
       "shipping": "calc"
