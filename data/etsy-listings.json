@@ -1501,36 +1501,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4562074941",
-      "listingId": 4562074941,
-      "title": "Vintage Glossy Brown Ceramic Resting Cow Figurine",
-      "price": 11,
-      "path": "/item/4562074941-vintage-glossy-brown-ceramic-resting-cow-figurine",
-      "etsyUrl": "https://www.etsy.com/listing/4562074941/vintage-glossy-brown-ceramic-resting-cow",
-      "weightOz": 16,
-      "dims": [
-        6,
-        6,
-        6
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4562076995",
-      "listingId": 4562076995,
-      "title": "Vintage Cow",
-      "price": 11,
-      "path": "/item/4562076995-vintage-cow",
-      "etsyUrl": "https://www.etsy.com/listing/4562076995/vintage-cow",
-      "weightOz": 16,
-      "dims": [
-        6,
-        6,
-        6
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4562265531",
       "listingId": 4562265531,
       "title": "Vintage Lladró Horse Head Sculpture Salvador Furió Model #2010",
@@ -3001,6 +2971,36 @@
       "shipping": "calc"
     },
     {
+      "id": "etsy-4496433511",
+      "listingId": 4496433511,
+      "title": "Hazel Atlas Colony Pattern glass bowls",
+      "price": 15,
+      "path": "/item/4496433511-hazel-atlas-colony-pattern-glass-bowls",
+      "etsyUrl": "https://www.etsy.com/listing/4496433511/hazel-atlas-colony-pattern-glass-bowls",
+      "weightOz": 48,
+      "dims": [
+        10,
+        8,
+        4
+      ],
+      "shipping": "calc"
+    },
+    {
+      "id": "etsy-4487671292",
+      "listingId": 4487671292,
+      "title": "Octagon Starburst Milk Glass Vase",
+      "price": 8,
+      "path": "/item/4487671292-octagon-starburst-milk-glass-vase",
+      "etsyUrl": "https://www.etsy.com/listing/4487671292/octagon-starburst-milk-glass-vase",
+      "weightOz": 24,
+      "dims": [
+        15,
+        8,
+        6
+      ],
+      "shipping": "calc"
+    },
+    {
       "id": "etsy-4539892610",
       "listingId": 4539892610,
       "title": "Pink Blue Cottagecore Placemats",
@@ -3057,21 +3057,6 @@
         8,
         8,
         1
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4487671292",
-      "listingId": 4487671292,
-      "title": "Octagon Starburst Milk Glass Vase",
-      "price": 8,
-      "path": "/item/4487671292-octagon-starburst-milk-glass-vase",
-      "etsyUrl": "https://www.etsy.com/listing/4487671292/octagon-starburst-milk-glass-vase",
-      "weightOz": 24,
-      "dims": [
-        15,
-        8,
-        6
       ],
       "shipping": "calc"
     },
@@ -3481,21 +3466,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4496433511",
-      "listingId": 4496433511,
-      "title": "Hazel Atlas Colony Pattern glass bowls",
-      "price": 15,
-      "path": "/item/4496433511-hazel-atlas-colony-pattern-glass-bowls",
-      "etsyUrl": "https://www.etsy.com/listing/4496433511/hazel-atlas-colony-pattern-glass-bowls",
-      "weightOz": 48,
-      "dims": [
-        10,
-        8,
-        4
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4612945076",
       "listingId": 4612945076,
       "title": "Vintage Angel Playing Flute Tiffany Style Glass Christmas Decor",
@@ -3551,6 +3521,21 @@
       "dims": [
         6,
         6,
+        6
+      ],
+      "shipping": "calc"
+    },
+    {
+      "id": "etsy-4612941820",
+      "listingId": 4612941820,
+      "title": "Vintage 1980s Country Folk Art Wooden Heart Wall Frame",
+      "price": 15,
+      "path": "/item/4612941820-vintage-1980s-country-folk-art-wooden-heart-wall",
+      "etsyUrl": "https://www.etsy.com/listing/4612941820/vintage-1980s-country-folk-art-wooden",
+      "weightOz": 31,
+      "dims": [
+        15,
+        12,
         6
       ],
       "shipping": "calc"
@@ -5022,21 +5007,6 @@
         12,
         12,
         10
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4612941820",
-      "listingId": 4612941820,
-      "title": "Vintage 1980s Country Folk Art Wooden Heart Wall Frame",
-      "price": 15,
-      "path": "/item/4612941820-vintage-1980s-country-folk-art-wooden-heart-wall",
-      "etsyUrl": "https://www.etsy.com/listing/4612941820/vintage-1980s-country-folk-art-wooden",
-      "weightOz": 31,
-      "dims": [
-        15,
-        12,
-        6
       ],
       "shipping": "calc"
     },
