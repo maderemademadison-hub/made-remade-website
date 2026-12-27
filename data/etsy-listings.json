@@ -1501,21 +1501,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4563217134",
-      "listingId": 4563217134,
-      "title": "Vintage East German DDR Stoneware Creamer Pitcher",
-      "price": 21,
-      "path": "/item/4563217134-vintage-east-german-ddr-stoneware-creamer-pitcher",
-      "etsyUrl": "https://www.etsy.com/listing/4563217134/vintage-east-german-ddr-stoneware",
-      "weightOz": 24,
-      "dims": [
-        6,
-        6,
-        6
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4564354549",
       "listingId": 4564354549,
       "title": "FIGI Faux Leather Resin Horse Ranch Clock (1997)",
@@ -3001,6 +2986,21 @@
       "shipping": "calc"
     },
     {
+      "id": "etsy-4513484195",
+      "listingId": 4513484195,
+      "title": "Mid-Century French Waffle Glass Ice Bucket with Silver Handle & Muddler",
+      "price": 54,
+      "path": "/item/4513484195-mid-century-french-waffle-glass-ice-bucket-with",
+      "etsyUrl": "https://www.etsy.com/listing/4513484195/mid-century-french-waffle-glass-ice",
+      "weightOz": 40,
+      "dims": [
+        12,
+        9,
+        9
+      ],
+      "shipping": "calc"
+    },
+    {
       "id": "etsy-4539892610",
       "listingId": 4539892610,
       "title": "Pink Blue Cottagecore Placemats",
@@ -4212,21 +4212,6 @@
         14,
         14,
         10
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4513484195",
-      "listingId": 4513484195,
-      "title": "Mid-Century French Waffle Glass Ice Bucket with Silver Handle & Muddler",
-      "price": 54,
-      "path": "/item/4513484195-mid-century-french-waffle-glass-ice-bucket-with",
-      "etsyUrl": "https://www.etsy.com/listing/4513484195/mid-century-french-waffle-glass-ice",
-      "weightOz": 40,
-      "dims": [
-        12,
-        9,
-        9
       ],
       "shipping": "calc"
     },
