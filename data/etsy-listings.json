@@ -603,9 +603,9 @@
     {
       "id": "etsy-4632973711",
       "listingId": 4632973711,
-      "title": "2 Original Watercolor Paintings Cowan 1996 Realism Girl Dog Still Life Art Lot",
+      "title": "Original Watercolor Paintings Cowan 1996 Realism Still Life Art",
       "price": 52,
-      "path": "/item/4632973711-2-original-watercolor-paintings-cowan-1996-realism-girl",
+      "path": "/item/4632973711-original-watercolor-paintings-cowan-1996-realism-still-life",
       "etsyUrl": "https://www.etsy.com/listing/4632973711/2-original-watercolor-paintings-cowan",
       "weightOz": 48,
       "dims": [
@@ -1497,21 +1497,6 @@
         12,
         8,
         4
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4564354549",
-      "listingId": 4564354549,
-      "title": "FIGI Faux Leather Resin Horse Ranch Clock (1997)",
-      "price": 22,
-      "path": "/item/4564354549-figi-faux-leather-resin-horse-ranch-clock-1997",
-      "etsyUrl": "https://www.etsy.com/listing/4564354549/figi-faux-leather-resin-horse-ranch",
-      "weightOz": 24,
-      "dims": [
-        6,
-        6,
-        6
       ],
       "shipping": "calc"
     },
@@ -3001,6 +2986,21 @@
       "shipping": "calc"
     },
     {
+      "id": "etsy-4602752770",
+      "listingId": 4602752770,
+      "title": "Vintage Provincial Stoneware Condiment Lazy Susan Set",
+      "price": 52,
+      "path": "/item/4602752770-vintage-provincial-stoneware-condiment-lazy-susan-set",
+      "etsyUrl": "https://www.etsy.com/listing/4602752770/vintage-provincial-stoneware-condiment",
+      "weightOz": 60,
+      "dims": [
+        15,
+        12,
+        12
+      ],
+      "shipping": "calc"
+    },
+    {
       "id": "etsy-4612893301",
       "listingId": 4612893301,
       "title": "Vintage Libbey Holly and Berries Highball Glass",
@@ -4182,21 +4182,6 @@
         14,
         14,
         10
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4602752770",
-      "listingId": 4602752770,
-      "title": "Vintage Provincial Stoneware Condiment Lazy Susan Set",
-      "price": 52,
-      "path": "/item/4602752770-vintage-provincial-stoneware-condiment-lazy-susan-set",
-      "etsyUrl": "https://www.etsy.com/listing/4602752770/vintage-provincial-stoneware-condiment",
-      "weightOz": 60,
-      "dims": [
-        15,
-        12,
-        12
       ],
       "shipping": "calc"
     },
