@@ -196,21 +196,6 @@
       "shipping": "calc"
     },
     {
-      "id": "etsy-4639600826",
-      "listingId": 4639600826,
-      "title": "Heart Shaped Bowl Silver Metal Love Decor",
-      "price": 24,
-      "path": "/item/4639600826-heart-shaped-bowl-silver-metal-love-decor",
-      "etsyUrl": "https://www.etsy.com/listing/4639600826/heart-shaped-bowl-silver-metal-love",
-      "weightOz": 48,
-      "dims": [
-        12,
-        12,
-        7
-      ],
-      "shipping": "calc"
-    },
-    {
       "id": "etsy-4639595121",
       "listingId": 4639595121,
       "title": "Waechtersbach Ceramic Mug Blue Swan Pictorial Hot Beverage Cup",
@@ -1497,6 +1482,21 @@
         12,
         8,
         4
+      ],
+      "shipping": "calc"
+    },
+    {
+      "id": "etsy-4541170657",
+      "listingId": 4541170657,
+      "title": "Vintage Planter Apsit Bros. Of Calif. 1974 Chalkware Butterfly Mushroom Ladybug",
+      "price": 89,
+      "path": "/item/4541170657-vintage-planter-apsit-bros-of-calif-1974-chalkware",
+      "etsyUrl": "https://www.etsy.com/listing/4541170657/apsit-bros-of-calif-1974-chalkware",
+      "weightOz": 86,
+      "dims": [
+        15,
+        15,
+        10
       ],
       "shipping": "calc"
     },
@@ -4062,21 +4062,6 @@
         12.3,
         12,
         8.5
-      ],
-      "shipping": "calc"
-    },
-    {
-      "id": "etsy-4541170657",
-      "listingId": 4541170657,
-      "title": "Vintage Planter Apsit Bros. Of Calif. 1974 Chalkware Butterfly Mushroom Ladybug",
-      "price": 89,
-      "path": "/item/4541170657-vintage-planter-apsit-bros-of-calif-1974-chalkware",
-      "etsyUrl": "https://www.etsy.com/listing/4541170657/apsit-bros-of-calif-1974-chalkware",
-      "weightOz": 86,
-      "dims": [
-        15,
-        15,
-        10
       ],
       "shipping": "calc"
     },
