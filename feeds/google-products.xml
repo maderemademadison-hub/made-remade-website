@@ -74,6 +74,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Silver</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639771563</g:id>
@@ -129,6 +130,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>36 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639615148</g:id>
@@ -148,6 +150,7 @@
 <g:shipping_weight>28 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639613870</g:id>
@@ -172,6 +175,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>84 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639619321</g:id>
@@ -194,6 +198,7 @@
 <g:shipping_weight>72 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639618037</g:id>
@@ -218,6 +223,7 @@
 <g:shipping_weight>37 oz</g:shipping_weight>
 <g:material>Glass/Crystal</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639612999</g:id>
@@ -239,6 +245,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639603792</g:id>
@@ -261,6 +268,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Crystal/Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639609771</g:id>
@@ -279,6 +287,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4639595121</g:id>
@@ -300,6 +309,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4547807902</g:id>
@@ -502,6 +512,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>Art Deco</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4543918455</g:id>
@@ -716,6 +727,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4633094300</g:id>
@@ -733,6 +745,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>60 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4633026189</g:id>
@@ -755,6 +768,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>80 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4632980732</g:id>
@@ -777,6 +791,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>48 oz</g:shipping_weight>
 <g:custom_label_0>Art</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4632973711</g:id>
@@ -799,6 +814,7 @@
 <g:shipping_weight>48 oz</g:shipping_weight>
 <g:material>Wood/Paper</g:material>
 <g:custom_label_0>Art</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4632976468</g:id>
@@ -824,6 +840,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>64 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4632744954</g:id>
@@ -912,6 +929,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4629731286</g:id>
@@ -954,6 +972,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628885832</g:id>
@@ -974,6 +993,7 @@
 <g:shipping_weight>30 oz</g:shipping_weight>
 <g:material>Wood</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628884758</g:id>
@@ -994,6 +1014,7 @@
 <g:shipping_weight>72 oz</g:shipping_weight>
 <g:material>Wood</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628883638</g:id>
@@ -1035,6 +1056,7 @@
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:material>Denim</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628869493</g:id>
@@ -1075,6 +1097,7 @@
 <g:shipping_weight>52 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628874642</g:id>
@@ -1100,6 +1123,7 @@
 <g:shipping_weight>30 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628605755</g:id>
@@ -1138,6 +1162,7 @@
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628600577</g:id>
@@ -1158,6 +1183,7 @@
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628599657</g:id>
@@ -1175,6 +1201,7 @@
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628598477</g:id>
@@ -1192,6 +1219,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628607070</g:id>
@@ -1210,6 +1238,7 @@
 <g:shipping_weight>28 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4628595423</g:id>
@@ -1229,6 +1258,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627484376</g:id>
@@ -1247,6 +1277,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627472235</g:id>
@@ -1267,6 +1298,7 @@
 <g:shipping_weight>20 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627470023</g:id>
@@ -1287,6 +1319,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627473742</g:id>
@@ -1330,6 +1363,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627236076</g:id>
@@ -1368,6 +1402,7 @@
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:material>Wood/Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627219643</g:id>
@@ -1389,6 +1424,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627225116</g:id>
@@ -1405,6 +1441,7 @@
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:material>Velvet</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627212015</g:id>
@@ -1426,6 +1463,7 @@
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:material>Wood</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627223188</g:id>
@@ -1448,6 +1486,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>28 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627221352</g:id>
@@ -1487,6 +1526,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627204351</g:id>
@@ -1556,6 +1596,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>48 oz</g:shipping_weight>
 <g:custom_label_0>Art</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627196981</g:id>
@@ -1573,6 +1614,7 @@
 <g:shipping_weight>31 oz</g:shipping_weight>
 <g:material>Wicker</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627207868</g:id>
@@ -1598,6 +1640,7 @@
 <g:shipping_weight>112 oz</g:shipping_weight>
 <g:material>Wood</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4627205396</g:id>
@@ -1619,6 +1662,7 @@
 <g:shipping_weight>22 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626380769</g:id>
@@ -1633,6 +1677,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626384938</g:id>
@@ -1658,6 +1703,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>60 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626234613</g:id>
@@ -1677,6 +1723,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Cotton/Lace</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626232459</g:id>
@@ -1718,6 +1765,7 @@
 <g:shipping_weight>64 oz</g:shipping_weight>
 <g:material>Metal</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626235340</g:id>
@@ -1736,6 +1784,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626224552</g:id>
@@ -1781,6 +1830,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626207092</g:id>
@@ -1803,6 +1853,7 @@
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626191887</g:id>
@@ -1821,6 +1872,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4626057126</g:id>
@@ -1881,6 +1933,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>72 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4624451236</g:id>
@@ -2073,7 +2126,6 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>56 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
-<g:custom_label_1>2020s</g:custom_label_1>
 </item>
 <item>
 <g:id>4571727731</g:id>
@@ -2111,6 +2163,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4571970092</g:id>
@@ -2253,6 +2306,7 @@
 <g:shipping_weight>60 oz</g:shipping_weight>
 <g:material>Wood/Embroidery floss</g:material>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4578894703</g:id>
@@ -2267,6 +2321,7 @@
 <g:product_type>Vintage &gt; Art</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Art</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4578913898</g:id>
@@ -2301,6 +2356,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4578925674</g:id>
@@ -2324,6 +2380,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>76 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4578928958</g:id>
@@ -2495,6 +2552,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>40 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4587235192</g:id>
@@ -2511,7 +2569,6 @@
 <g:product_type>Vintage &gt; Bedding and Blankets</g:product_type>
 <g:shipping_weight>48 oz</g:shipping_weight>
 <g:custom_label_0>Bedding and Blankets</g:custom_label_0>
-<g:custom_label_1>2020s</g:custom_label_1>
 </item>
 <item>
 <g:id>4589482871</g:id>
@@ -2559,7 +2616,6 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
-<g:custom_label_1>2020s</g:custom_label_1>
 </item>
 <item>
 <g:id>4589487417</g:id>
@@ -2602,6 +2658,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>80 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4590991390</g:id>
@@ -2700,6 +2757,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4593013098</g:id>
@@ -2721,6 +2779,7 @@
 <g:shipping_weight>40 oz</g:shipping_weight>
 <g:material>Wood</g:material>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4593000187</g:id>
@@ -2739,6 +2798,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Wood/Glass/Paper</g:material>
 <g:custom_label_0>Art</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4593001881</g:id>
@@ -2758,6 +2818,7 @@
 <g:product_type>Vintage &gt; Vintage Pottery</g:product_type>
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:custom_label_0>Vintage Pottery</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4593021548</g:id>
@@ -2779,6 +2840,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4593025932</g:id>
@@ -2841,6 +2903,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4593841280</g:id>
@@ -2885,6 +2948,7 @@
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4594170022</g:id>
@@ -2903,6 +2967,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4594155977</g:id>
@@ -2921,6 +2986,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>Kitchen Linens</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4594308443</g:id>
@@ -3005,6 +3071,7 @@
 <g:product_type>Vintage &gt; More Finds</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4595700185</g:id>
@@ -3029,6 +3096,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4595725236</g:id>
@@ -3046,6 +3114,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4596576022</g:id>
@@ -3066,6 +3135,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4596655682</g:id>
@@ -3202,6 +3272,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Metal/Jute</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4597906993</g:id>
@@ -3219,6 +3290,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Leather/Metal</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4597931026</g:id>
@@ -3237,6 +3309,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4599317632</g:id>
@@ -3255,6 +3328,7 @@
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:material>Glass/Gold</g:material>
 <g:custom_label_0>More Finds</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4599359326</g:id>
@@ -3273,6 +3347,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Resin</g:material>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4599918690</g:id>
@@ -3311,6 +3386,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4519278973</g:id>
@@ -3349,7 +3425,6 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>96 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
-<g:custom_label_1>2020s</g:custom_label_1>
 </item>
 <item>
 <g:id>4489890827</g:id>
@@ -3385,6 +3460,7 @@
 <g:product_type>Vintage &gt; Figurines and Trinkets</g:product_type>
 <g:shipping_weight>8 oz</g:shipping_weight>
 <g:custom_label_0>Figurines and Trinkets</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4489909129</g:id>
@@ -3420,7 +3496,6 @@
 <g:product_type>Vintage &gt; Art Deco</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>Art Deco</g:custom_label_0>
-<g:custom_label_1>2020s</g:custom_label_1>
 </item>
 <item>
 <g:id>4516828816</g:id>
@@ -3439,6 +3514,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>8 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4500024780</g:id>
@@ -3456,6 +3532,7 @@
 <g:product_type>Vintage &gt; Cottagecore</g:product_type>
 <g:shipping_weight>8 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4516257199</g:id>
@@ -3512,6 +3589,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4513488177</g:id>
@@ -3529,6 +3607,7 @@
 <g:product_type>Vintage &gt; Cottagecore</g:product_type>
 <g:shipping_weight>12 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4522010991</g:id>
@@ -3601,6 +3680,7 @@
 <g:product_type>Vintage &gt; Figurines and Trinkets</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>Figurines and Trinkets</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4487687848</g:id>
@@ -3846,6 +3926,7 @@
 <g:product_type>Vintage &gt; Cottagecore</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4513497147</g:id>
@@ -3885,6 +3966,7 @@
 <g:product_type>Vintage &gt; Figurines and Trinkets</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>Figurines and Trinkets</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4513484195</g:id>
@@ -3904,6 +3986,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>40 oz</g:shipping_weight>
 <g:custom_label_0>Art Deco</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4602752770</g:id>
@@ -3928,6 +4011,7 @@
 <g:shipping_weight>60 oz</g:shipping_weight>
 <g:material>Ceramic/Wood/Cork</g:material>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4603904705</g:id>
@@ -3946,6 +4030,7 @@
 <g:product_type>Vintage &gt; Cottagecore</g:product_type>
 <g:shipping_weight>36 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4604104450</g:id>
@@ -3964,6 +4049,7 @@
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:material>Glass</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4612893301</g:id>
@@ -4016,6 +4102,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>5 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4608675165</g:id>
@@ -4032,6 +4119,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4605338599</g:id>
@@ -4051,6 +4139,7 @@
 <g:product_type>Vintage &gt; Dinnerware and Serveware</g:product_type>
 <g:shipping_weight>28 oz</g:shipping_weight>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4617237713</g:id>
@@ -4131,6 +4220,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>8 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4608700646</g:id>
@@ -4146,6 +4236,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4613128165</g:id>
@@ -4165,6 +4256,7 @@
 <g:product_type>Vintage &gt; Dinnerware and Serveware</g:product_type>
 <g:shipping_weight>28 oz</g:shipping_weight>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4536165175</g:id>
@@ -4240,6 +4332,7 @@
 <g:product_type>Vintage &gt; Dinnerware and Serveware</g:product_type>
 <g:shipping_weight>40 oz</g:shipping_weight>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4594143193</g:id>
@@ -4261,6 +4354,7 @@
 <g:shipping_weight>16 oz</g:shipping_weight>
 <g:material>Cotton</g:material>
 <g:custom_label_0>Halloween and Fall</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4606259620</g:id>
@@ -4302,6 +4396,7 @@
 <g:product_type>Vintage &gt; Dinnerware and Serveware</g:product_type>
 <g:shipping_weight>28 oz</g:shipping_weight>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4608826872</g:id>
@@ -4448,6 +4543,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4612945076</g:id>
@@ -5433,6 +5529,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>80 oz</g:shipping_weight>
 <g:custom_label_0>Art</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4613693855</g:id>
@@ -5589,6 +5686,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>56 oz</g:shipping_weight>
 <g:custom_label_0>Vintage Pottery</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4620744569</g:id>
@@ -5976,6 +6074,7 @@
 <g:product_type>Vintage &gt; Christmas Seasonal</g:product_type>
 <g:shipping_weight>48 oz</g:shipping_weight>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4604116776</g:id>
@@ -5999,6 +6098,7 @@
 <g:shipping_weight>64 oz</g:shipping_weight>
 <g:material>Ceramic</g:material>
 <g:custom_label_0>Christmas Seasonal</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4604116154</g:id>
@@ -6100,6 +6200,7 @@
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 <g:shipping_weight>44 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4619071297</g:id>
@@ -6237,6 +6338,7 @@
 <g:product_type>Vintage &gt; Cottagecore</g:product_type>
 <g:shipping_weight>72 oz</g:shipping_weight>
 <g:custom_label_0>Cottagecore</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4619058743</g:id>
@@ -6288,6 +6390,7 @@
 <g:product_type>Vintage &gt; Dinnerware and Serveware</g:product_type>
 <g:shipping_weight>76 oz</g:shipping_weight>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4605323207</g:id>
@@ -6308,6 +6411,7 @@
 <g:product_type>Vintage &gt; Dinnerware and Serveware</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Dinnerware and Serveware</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4619089645</g:id>
@@ -6369,6 +6473,7 @@
 <g:product_type>Vintage &gt; Figurines and Trinkets</g:product_type>
 <g:shipping_weight>32 oz</g:shipping_weight>
 <g:custom_label_0>Figurines and Trinkets</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 <item>
 <g:id>4540833157</g:id>
@@ -6550,6 +6655,7 @@
 <g:product_type>Vintage &gt; Mid Century Modern MCM</g:product_type>
 <g:shipping_weight>24 oz</g:shipping_weight>
 <g:custom_label_0>Mid Century Modern MCM</g:custom_label_0>
+<g:custom_label_1>Before 1700</g:custom_label_1>
 </item>
 </channel>
 </rss>
